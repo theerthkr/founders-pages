@@ -5,6 +5,17 @@
 main{max-width:1220px;margin:auto;padding:28px clamp(20px,5vw,64px) 64px}h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px}header{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-bottom:22px;border-bottom:1px solid var(--line)}h1{font-size:19px;letter-spacing:-.035em;font-weight:650}nav{display:flex;gap:4px;background:var(--secondary);padding:4px;border-radius:5px}button{font:inherit;font-size:13px;line-height:1.3;font-weight:550;border:0;background:transparent;color:inherit;cursor:pointer;padding:13px 17px;border-radius:3px}button[aria-selected=true]{background:var(--accent);color:var(--on)}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,230px);gap:32px;align-items:center;padding:48px 0 42px}.hero h2{font-size:clamp(42px,6.4vw,84px);letter-spacing:-.055em;line-height:.99;font-weight:650;max-width:12ch}.hero p{font-size:18px;line-height:1.55;max-width:55ch;margin-top:22px}.hero a{display:inline-block;font-size:14px;font-weight:550;margin-top:18px}.portrait{aspect-ratio:1;background:var(--accent);position:relative;overflow:hidden;display:grid;place-items:center}.portrait::before{content:"";position:absolute;width:80%;height:80%;border:1px solid var(--on);border-radius:50%;opacity:.5;transform:translate(45%,-45%)}.portrait span{color:var(--on);font-family:'Switzer-Variable',Arial,sans-serif;font-size:clamp(48px,8vw,100px);font-weight:650;letter-spacing:-.08em;position:relative}.portrait img{position:absolute;width:100%;height:100%;object-fit:cover}.label{font-size:13px;font-weight:600;letter-spacing:0;margin-bottom:16px}.experience{background:var(--secondary);padding:24px 28px;margin:0 0 46px;display:grid;grid-template-columns:1fr 2.5fr;gap:20px;align-items:start}.companies{display:grid;grid-template-columns:1fr 1fr;gap:24px}.companies article{border-left:2px solid var(--accent);padding-left:17px}.companies h3{font-size:22px;letter-spacing:-.03em;line-height:1.2}.companies p{font-size:14px;margin-top:6px}.section-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--text);padding-bottom:13px;gap:12px}.section-head h2{font-size:27px;letter-spacing:-.04em;font-weight:650}.count,.num{font-family:'GeistMono-Regular',monospace;font-size:12px}.projects{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}.project{padding:25px 0 30px;border-bottom:1px solid var(--line);min-width:0}.project:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;padding:28px 0}.project:first-child .project-copy{max-width:58ch}.project h3{font-size:clamp(23px,2.7vw,32px);line-height:1.1;letter-spacing:-.035em;font-weight:650;margin:8px 0 10px}.project .discipline{font-size:13px;font-weight:550;color:var(--accent);margin-bottom:12px}.project p{font-size:15.5px;line-height:1.6;max-width:64ch}.project a{display:inline-block;margin-top:14px;font-size:14px}.num{color:var(--accent)}.graphic{min-height:190px;display:grid;place-items:center;background:var(--feature);position:relative;overflow:hidden;color:var(--text)}.graphic svg{width:100%;max-width:360px;height:auto}.graphic small{position:absolute;bottom:10px;right:12px;font-size:10px}.empty{padding:24px 0;color:var(--text);font-size:15px}.note{font-size:13px;opacity:.8;margin-top:24px}body[data-theme="1"] .hero h2{font-family:'Geist-Variable',Arial,sans-serif;font-size:clamp(40px,5.8vw,76px)}body[data-theme="1"] .portrait{border-radius:0}body[data-theme="2"] .hero h2{font-family:'Satoshi-Variable',Arial,sans-serif}body[data-theme="2"] .portrait{border-radius:50%}body[data-theme="2"] .project:first-child{grid-template-columns:1.2fr 1fr}
 @media(max-width:700px){main{padding:20px 18px 40px}header{display:block}h1{margin-bottom:16px}nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}button{padding:11px 6px;font-size:12px;overflow-wrap:anywhere}.hero{grid-template-columns:minmax(0,1fr) 100px;gap:14px;padding:32px 0}.hero h2{font-size:clamp(34px,7.2vw,52px)!important}.hero p{font-size:15px;grid-column:1/-1}.portrait span{font-size:43px}.experience{grid-template-columns:1fr;padding:20px;margin-bottom:32px}.companies{gap:15px}.companies h3{font-size:19px}.projects{grid-template-columns:1fr}.project:first-child{grid-template-columns:1fr!important;gap:18px}.graphic{min-height:150px}.project h3{font-size:26px}}
+
+/* Glass transition: screen-space fractured DOM with moving reflective highlights. */
+.shatter-overlay{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;perspective:1000px;isolation:isolate}
+.shatter-shard{position:absolute;inset:0;background:var(--bg);will-change:transform,opacity;overflow:hidden}
+.shatter-shard .portrait::before{border-color:var(--on)}
+.shatter-shine{position:absolute;inset:-30%;background:linear-gradient(117deg,transparent 35%,rgba(255,255,255,.07) 44%,rgba(255,255,255,.73) 49%,rgba(180,220,255,.22) 51%,transparent 58%);mix-blend-mode:screen;opacity:0}
+.shatter-edge,.shatter-cracks{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
+.shatter-edge{stroke:rgba(255,255,255,.8);stroke-width:2;filter:drop-shadow(1px 1px 1px rgba(20,35,55,.65))}
+.shatter-cracks{stroke:rgba(120,140,165,.85);stroke-width:1.2;filter:drop-shadow(0 0 1px white)}
+@media(prefers-reduced-motion:reduce){.shatter-overlay{display:none}}
+
 </style></head><body data-theme="0"><main><header><h1>Founders</h1><nav role="tablist" aria-label="Founders"><button id="t0" role="tab" aria-controls="profile">Madhav Trivedi</button><button id="t1" role="tab" aria-controls="profile">Chandraveer Singh Solanki</button><button id="t2" role="tab" aria-controls="profile">Theerth K.R.</button></nav></header><section id="profile" role="tabpanel"></section></main><script>
 const people=[{name:'Madhav Trivedi',accent:'#b5c96b',wash:'#edf0dd',ink:'#242822',description:'Selected creative and technical work, with professional experience at TAPECT and Spec Studio.',work:[['Interactive portfolio','Explore Madhav’s existing digital portfolio.','https://mahimator.netlify.app/'],['TAPECT · Dubai','Professional experience; specific contributions to be confirmed.'],['Spec Studio · Vadodara','Professional experience; specific contributions to be confirmed.']]},{name:'Chandraveer Singh Solanki',accent:'#b9a8e2',wash:'#eee8f7',ink:'#29243d',description:'Software projects and technical experiments. Selected case studies are being curated.',work:[['GitHub project archive','Explore existing repositories and development work.','https://github.com/Blackx16'],['Founders dossier','Existing website prototype.','https://blackx16.github.io/founders-dossier/']]},{name:'Theerth K.R.',accent:'#e7a47e',wash:'#f6e6da',ink:'#39261c',description:'Selected projects and professional experience will be added after review.',work:[['GitHub','Explore the public development profile.','https://github.com/theerthkr']]}];
 people[0].projects=[["Intelligent Document Processing","Enterprise Automation · Applied AI","A document processing system designed to automate the extraction, classification, and validation of information from invoices, purchase orders, and financial documents. Built to reduce manual administrative work and integrate structured information into existing business workflows."],["HelloScan","Computer Vision · Business Data Automation","A mobile information capture solution that converts physical business cards into structured digital records. Combining automated recognition, data extraction, and validation, the application addresses practical requirements in lead acquisition, corporate networking, and customer information management."],["Essential Moments & Essential Me","Brand Identity · Digital Experience · Product Design","A combined exploration of brand identity and consumer-focused digital experiences, integrating visual communication, interface design, and personalized interactions. The projects demonstrate how cohesive design systems can translate brand values into engaging, functional customer experiences."],["GOLDD1080","Digital Systems · Information Architecture · Accessibility","An integrated personal management environment bringing productivity, cognition, emotional awareness, health, and daily responsibilities into a unified digital system. Designed to simplify complex information through intuitive interfaces, personalized visualization, and accessibility-driven interactions."],["ESRT–ALOU","Robotics · Embedded Technology · SSIP Innovation Project","An interdisciplinary initiative exploring emotional support through an interactive robotic companion. Combining hardware, software, and human-centered design, the project demonstrates the integration of digital intelligence into physical products."]];people[0].experience=[["TAPECT","Dubai, United Arab Emirates"],["Spec Studio","Vadodara, India"]];
@@ -13,5 +24,84 @@ people[0].link='https://mahimator.netlify.app/';people[0].initials='MT';people[1
 const tabs=[...document.querySelectorAll('[role=tab]')];const panel=document.querySelector('#profile');
 const graphic='<div class="graphic"><svg viewBox="0 0 360 180" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><rect x="38" y="28" width="92" height="124" rx="2"/><path d="M56 52h56M56 65h56M56 78h42M56 91h56M56 104h34"/><path d="M146 90h48m-10-10 10 10-10 10"/><rect x="211" y="28" width="111" height="124" rx="2"/><path d="M226 51h81M226 75h81M226 99h81M226 123h81M264 42v96"/></g></svg><small>Workflow illustration</small></div>';
 function select(i,focus=false){const p=people[i];document.body.dataset.theme=String(i);tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1});panel.setAttribute('aria-labelledby','t'+i);const hero='<div class="hero"><div><h2>'+p.name+'</h2><p>'+p.description+'</p><a href="'+p.link+'">'+(i===0?'Personal portfolio':'GitHub profile')+' ↗</a></div><div class="portrait" aria-hidden="true"><span>'+p.initials+'</span></div></div>';const experience=p.experience?'<section class="experience"><h2 class="label">Professional experience</h2><div class="companies">'+p.experience.map(w=>'<article><h3>'+w[0]+'</h3><p>'+w[1]+'</p></article>').join('')+'</div></section>':'';const work=p.projects||p.work;const projects='<section><div class="section-head"><h2>'+(p.projects?'Selected projects':'Work archive')+'</h2><span class="count">'+String(work.length).padStart(2,'0')+'</span></div><div class="projects">'+work.map((w,j)=>'<article class="project"><div class="project-copy"><span class="num">'+String(j+1).padStart(2,'0')+'</span><h3>'+w[0]+'</h3>'+(p.projects?'<p class="discipline">'+w[1]+'</p><p>'+w[2]+'</p>':'<p>'+w[1]+'</p>'+(w[2]?'<a href="'+w[2]+'">View source ↗</a>':''))+'</div>'+(i===0&&j===0?graphic:'')+'</article>').join('')+'</div></section>';panel.innerHTML=hero+experience+projects+(!p.projects?'<p class="note">Project selection is pending review.</p>':'');if(focus)tabs[i].focus()}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%3;else if(e.key==='ArrowLeft')n=(i+2)%3;else if(e.key==='Home')n=0;else if(e.key==='End')n=2;else return;e.preventDefault();select(n,true)})});select(0);
+
+// Capture the visible DOM as a frozen set of clipped layers. No external runtime dependencies.
+let activeFounder = -1;
+let stopShatter = () => {};
+function shatterAt(x,y) {
+  stopShatter();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !Element.prototype.animate || !CSS.supports('clip-path','polygon(0 0, 100% 0, 0 100%)')) return;
+  const w=window.innerWidth,h=window.innerHeight;
+  x=Math.max(1,Math.min(w-1,x)); y=Math.max(1,Math.min(h-1,y));
+  const layer=document.createElement('div');
+  layer.className='shatter-overlay'; layer.setAttribute('aria-hidden','true'); layer.inert=true;
+  const source=document.querySelector('main'), rect=source.getBoundingClientRect();
+  const theme=getComputedStyle(document.body);
+  ['--bg','--text','--accent','--on','--line','--secondary','--feature'].forEach(k=>layer.style.setProperty(k,theme.getPropertyValue(k)));
+  layer.dataset.theme=document.body.dataset.theme;
+  // Freeze computed styles before changing the theme (including founder-specific rules).
+  const frozen=source.cloneNode(true);
+  const originals=[source,...source.querySelectorAll('*')], copies=[frozen,...frozen.querySelectorAll('*')];
+  originals.forEach((node,i)=>{
+    const computed=getComputedStyle(node),copy=copies[i];
+    for(const key of computed) copy.style.setProperty(key,computed.getPropertyValue(key));
+    copy.removeAttribute('id'); copy.removeAttribute('aria-controls'); copy.removeAttribute('aria-labelledby');
+  });
+  Object.assign(frozen.style,{position:'absolute',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',maxWidth:'none',margin:'0'});
+  // Rays intersect the viewport perimeter; insert corners so all triangles tile the screen.
+  const angles=Array.from({length:innerWidth<700?12:17},(_,i)=>(i+Math.random()*.65)*Math.PI*2/(innerWidth<700?12:17));
+  [[0,0],[w,0],[w,h],[0,h]].forEach(([a,b])=>angles.push((Math.atan2(b-y,a-x)+Math.PI*2)%(Math.PI*2)));
+  angles.sort((a,b)=>a-b);
+  const outer=angles.map(a=>{const dx=Math.cos(a),dy=Math.sin(a);
+    const t=Math.min(dx>0?(w-x)/dx:dx<0?-x/dx:Infinity,dy>0?(h-y)/dy:dy<0?-y/dy:Infinity);
+    return [x+dx*t,y+dy*t];});
+  const middle=outer.map(([a,b])=>{const t=.25+Math.random()*.36;return [x+(a-x)*t,y+(b-y)*t];});
+  const polygons=[];
+  outer.forEach((p,i)=>{const j=(i+1)%outer.length;
+    polygons.push([[x,y],middle[i],middle[j]],[middle[i],p,outer[j],middle[j]]);});
+  const animations=[];
+  const point=p=>p.map(n=>n+'px').join(' ');
+  const ns='http://www.w3.org/2000/svg';
+  const cracks=document.createElementNS(ns,'svg');
+  cracks.setAttribute('viewBox','0 0 '+w+' '+h);cracks.classList.add('shatter-cracks');
+  for(const poly of polygons){
+    const shard=document.createElement('div');shard.className='shatter-shard';
+    shard.style.clipPath='polygon('+poly.map(point).join(',')+')';
+    shard.append(frozen.cloneNode(true));
+    const shine=document.createElement('div');shine.className='shatter-shine';shard.append(shine);
+    const edge=document.createElementNS(ns,'svg');edge.setAttribute('viewBox','0 0 '+w+' '+h);edge.classList.add('shatter-edge');
+    const outline=document.createElementNS(ns,'polygon');outline.setAttribute('points',poly.map(p=>p.join(',')).join(' '));edge.append(outline);shard.append(edge);
+    cracks.append(outline.cloneNode(true));
+    const cx=poly.reduce((s,p)=>s+p[0],0)/poly.length,cy=poly.reduce((s,p)=>s+p[1],0)/poly.length;
+    shard.style.transformOrigin=cx+'px '+cy+'px';
+    layer.append(shard);
+    const dx=(cx-x)*(.36+Math.random()*.48),dy=(cy-y)*.24-70,rx=(Math.random()-.5)*150,ry=(Math.random()-.5)*180,rz=(Math.random()-.5)*85;
+    const delay=100+Math.random()*90,duration=850+Math.random()*280;
+    animations.push(shard.animate([
+      {transform:'translate3d(0,0,0) rotateX(0deg) rotateY(0deg)',opacity:1},
+      {transform:'translate3d('+dx*.45+'px,'+dy+'px,45px) rotateX('+rx*.35+'deg) rotateY('+ry*.35+'deg)',opacity:1,offset:.38},
+      {transform:'translate3d('+dx+'px,'+(h*.85+dy)+'px,130px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ('+rz+'deg)',opacity:0}
+    ],{duration,delay,easing:'cubic-bezier(.35,.03,.7,.9)',fill:'both'}));
+    animations.push(shine.animate([{opacity:0,transform:'translateX(-55%)'},{opacity:.8,offset:.36},{opacity:0,transform:'translateX(55%)'}],{duration,delay,fill:'both'}));
+  }
+  layer.append(cracks);
+  document.body.append(layer);
+  animations.push(cracks.animate([{opacity:0},{opacity:1,offset:.4},{opacity:0}],{duration:240,fill:'both'}));
+  let timer;
+  const cleanup=()=>{clearTimeout(timer);animations.forEach(a=>a.cancel());layer.remove();window.removeEventListener('resize',cleanup);if(stopShatter===cleanup)stopShatter=()=>{};};
+  stopShatter=cleanup;window.addEventListener('resize',cleanup,{once:true});
+  timer=setTimeout(cleanup,1400);
+}
+function transitionFounder(i,focus=false,event) {
+  if(i===activeFounder){if(focus)tabs[i].focus();return;}
+  const r=tabs[i].getBoundingClientRect();
+  if(activeFounder!==-1){
+    try{shatterAt(event?.detail ? event.clientX : r.left+r.width/2,event?.detail ? event.clientY : r.top+r.height/2);}
+    catch(error){stopShatter();document.querySelectorAll('.shatter-overlay').forEach(el=>el.remove());console.warn('Glass transition skipped',error);}
+  }
+  select(i,focus);activeFounder=i;
+}
+
+tabs.forEach((t,i)=>{t.addEventListener('click',e=>transitionFounder(i,false,e));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%3;else if(e.key==='ArrowLeft')n=(i+2)%3;else if(e.key==='Home')n=0;else if(e.key==='End')n=2;else return;e.preventDefault();transitionFounder(n,true)})});transitionFounder(0);
 </script></body></html>
