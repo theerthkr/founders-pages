@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v6-slow-reveal">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v7-impact-exponential">
 <link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Switzer_Complete/Fonts/WEB/css/switzer.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Satoshi_Complete/Fonts/WEB/css/satoshi.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/assets/fonts.css">
 <style>
 *{box-sizing:border-box}html{font-smoothing:antialiased;-webkit-font-smoothing:antialiased}body{margin:0;font-family:'Switzer-Variable',Arial,sans-serif;background:var(--bg);color:var(--text);--bg:#fffdf8;--text:#24201c;--accent:hsl(249, 42%, 47%);--on:#fff;--line:#ded8cf;--secondary:#f2eee6;--feature:#eacb68}body[data-theme="1"]{--bg:#f9fafc;--text:#17243b;--accent:hsl(12, 62%, 48%);--on:#fff;--line:#d7dce6;--secondary:#e9edf5;--feature:#a8c4ed}body[data-theme="2"]{--bg:#faf9f2;--text:#20352b;--accent:#28724b;--on:#fff;--line:#d9ddcf;--secondary:#e9eddf;--feature:#c7d563}
@@ -64,7 +64,7 @@ function shatterAt(x,y){
     const cx=poly.reduce((s,p)=>s+p[0],0)/poly.length,cy=poly.reduce((s,p)=>s+p[1],0)/poly.length;
     const path=new Path2D();poly.forEach(([a,b],i)=>i?path.lineTo(a-cx,b-cy):path.moveTo(a-cx,b-cy));path.closePath();
     const tumbles=Math.random()<.64, direction=Math.random()<.5?-1:1;
-    shards.push({path,poly:poly.map(([a,b])=>[a-cx,b-cy]),cx,cy,vx:(cx-x)*(.18+Math.random()*.38),lift:18+Math.random()*24,
+    shards.push({path,poly:poly.map(([a,b])=>[a-cx,b-cy]),cx,cy,vx:(cx-x)*(.32+Math.random()*.48),lift:20+Math.random()*26,
       spin:direction*(tumbles?1.1+Math.random()*2.6:.12+Math.random()*.55),
       flip:direction*(tumbles?3.8+Math.random()*2.8:.55+Math.random()*.8),
       tilt:(Math.random()<.5?-1:1)*(tumbles?1.8+Math.random()*2.8:.4+Math.random()*.7),depth:tumbles?110+Math.random()*200:20+Math.random()*65,thickness:5+Math.random()*5,phase:Math.random()*6.28,delay:Math.random()*.085});
@@ -76,7 +76,7 @@ function shatterAt(x,y){
   outer.forEach((p,i)=>{const j=(i+1)%outer.length;add([[x,y],middle[i],middle[j]]);
     band(middle[i],second[i],second[j],middle[j]);band(second[i],p,outer[j],second[j]);});
   // Immediate crack feedback, 85ms hold, then a small upward impulse and gravity.
-  const HOLD=.095,LIFT=.28,FALL=1.92,TOTAL=HOLD+LIFT+FALL+.085;
+  const HOLD=.075,LIFT=.16,FALL=1.02,TOTAL=HOLD+LIFT+FALL+.085;
   const clamp=v=>Math.max(0,Math.min(1,v));
   let frame=0,started=performance.now();
   const cleanup=()=>{cancelAnimationFrame(frame);canvas.remove();removeEventListener('resize',cleanup);if(stopShatter===cleanup)stopShatter=()=>{};};
@@ -84,15 +84,16 @@ function shatterAt(x,y){
   function draw(now){
     const t=Math.max(0,(now-started)/1000);
     ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+    const jolt=6*Math.exp(-t*27);ctx.translate(Math.sin(t*125)*jolt,Math.cos(t*103)*jolt*.55);
     if(t<HOLD){
       if(cached)ctx.drawImage(cached,0,0,w,h);
       // Draw the stationary cracked pane first; dark and bright edges create a crisp fracture.
       ctx.save();
-      ctx.globalAlpha=.65+.35*clamp(t/.045);
+      ctx.globalAlpha=.88+.12*clamp(t/.025);
       for(const s of shards){
         ctx.save();ctx.translate(s.cx,s.cy);
-        ctx.strokeStyle='rgba(35,55,75,.60)';ctx.lineWidth=2.1;ctx.stroke(s.path);
-        ctx.strokeStyle='rgba(255,255,255,.96)';ctx.lineWidth=.85;ctx.stroke(s.path);
+        ctx.strokeStyle='rgba(35,55,75,.78)';ctx.lineWidth=2.6;ctx.stroke(s.path);
+        ctx.strokeStyle='rgba(255,255,255,.99)';ctx.lineWidth=1.2;ctx.stroke(s.path);
         ctx.restore();
       }
       ctx.restore();
@@ -100,10 +101,11 @@ function shatterAt(x,y){
       const motion=Math.max(0,t-HOLD-s.delay);
       const rise=clamp(motion/LIFT), fall=clamp((motion-LIFT)/FALL);
       const liftEase=1-(1-rise)*(1-rise);
-      const tx=s.vx*(.035*liftEase+.965*fall*fall);
-      const ty=-s.lift*liftEase+h*1.15*fall*fall;
-      const rotationTime=.08*liftEase+fall*1.12;
-      const fade=1-clamp((fall-.83)/.17);
+      const acceleration=Math.expm1(3*fall)/Math.expm1(3);
+      const tx=s.vx*(.19*liftEase+.81*fall);
+      const ty=-s.lift*liftEase+h*1.48*acceleration;
+      const rotationTime=.18*liftEase+fall*1.02;
+      const fade=1-clamp((fall-.82)/.18);
       // Rotate the plane in three dimensions, then project it toward a virtual camera.
       const ax=s.tilt*rotationTime,ay=s.flip*rotationTime,az=s.spin*rotationTime;
       const ca=Math.cos(ax),sa=Math.sin(ax),cb=Math.cos(ay),sb=Math.sin(ay),cc=Math.cos(az),sc=Math.sin(az);
@@ -149,6 +151,14 @@ function shatterAt(x,y){
       outline(front);ctx.strokeStyle='rgba(45,65,85,.30)';ctx.lineWidth=2;ctx.stroke();
       ctx.strokeStyle='rgba(255,255,255,.90)';ctx.lineWidth=.85+1.1*(1-normal);ctx.stroke();ctx.restore();
     }
+    // Short, localized impact glint, not a full-screen flash.
+    if(t<.18){
+      const a=1-clamp(t/.18), radius=24+160*clamp(t/.18);
+      const flash=ctx.createRadialGradient(x,y,0,x,y,radius);
+      flash.addColorStop(0,'rgba(255,255,255,'+(.38*a)+')');
+      flash.addColorStop(.25,'rgba(205,231,255,'+(.17*a)+')');flash.addColorStop(1,'rgba(205,231,255,0)');
+      ctx.fillStyle=flash;ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+    }
     if(t<TOTAL)frame=requestAnimationFrame(draw);else cleanup();
   }
   draw(started);
@@ -170,9 +180,9 @@ function transitionFounder(i,focus=false,event){
     panel.getAnimations?.().forEach(a=>a.cancel());
     select(i,focus);activeFounder=i;
     if(panel.animate)panel.animate([{opacity:0,transform:'translateY(12px)'},{opacity:.32,offset:.36,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],
-      {duration:1450,easing:'ease-in-out'});
-    scheduleSnapshot(2350);
-  },105);
+      {duration:850,easing:'ease-in-out'});
+    scheduleSnapshot(1350);
+  },85);
 }
 addEventListener('resize',()=>scheduleSnapshot(160));
 addEventListener('scroll',()=>scheduleSnapshot(160),{passive:true});
