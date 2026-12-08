@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v7-impact-exponential">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v8-random-impact">
 <link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Switzer_Complete/Fonts/WEB/css/switzer.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Satoshi_Complete/Fonts/WEB/css/satoshi.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/assets/fonts.css">
 <style>
 *{box-sizing:border-box}html{font-smoothing:antialiased;-webkit-font-smoothing:antialiased}body{margin:0;font-family:'Switzer-Variable',Arial,sans-serif;background:var(--bg);color:var(--text);--bg:#fffdf8;--text:#24201c;--accent:hsl(249, 42%, 47%);--on:#fff;--line:#ded8cf;--secondary:#f2eee6;--feature:#eacb68}body[data-theme="1"]{--bg:#f9fafc;--text:#17243b;--accent:hsl(12, 62%, 48%);--on:#fff;--line:#d7dce6;--secondary:#e9edf5;--feature:#a8c4ed}body[data-theme="2"]{--bg:#faf9f2;--text:#20352b;--accent:#28724b;--on:#fff;--line:#d9ddcf;--secondary:#e9eddf;--feature:#c7d563}
@@ -163,6 +163,16 @@ function shatterAt(x,y){
   }
   draw(started);
 }
+let lastImpact=null;
+function randomImpact(){
+  let px,py;
+  for(let attempt=0;attempt<24;attempt++){
+    px=.15+Math.random()*.70;py=.15+Math.random()*.70;
+    if(!lastImpact||Math.hypot(px-lastImpact[0],py-lastImpact[1])>=.30)break;
+  }
+  lastImpact=[px,py];
+  return [px*innerWidth,py*innerHeight];
+}
 function transitionFounder(i,focus=false,event){
   if(i===pendingFounder)return;
   clearTimeout(pendingReveal);pendingFounder=-1;
@@ -170,8 +180,7 @@ function transitionFounder(i,focus=false,event){
   if(activeFounder===-1||matchMedia('(prefers-reduced-motion: reduce)').matches){
     stopShatter();select(i,focus);activeFounder=i;scheduleSnapshot(80);return;
   }
-  const r=tabs[i].getBoundingClientRect();
-  try{shatterAt(event?.detail?event.clientX:r.left+r.width/2,event?.detail?event.clientY:r.top+r.height/2);}
+  try{shatterAt(...randomImpact());}
   catch(err){stopShatter();console.warn('Glass transition skipped',err);}
   // Keep the outgoing live page visible during the crack beat, even without a cached bitmap.
   ++generation;clearTimeout(captureTimer);pendingFounder=i;
