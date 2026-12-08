@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v10-touch-themes">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v11-crack-hold">
 <link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Switzer_Complete/Fonts/WEB/css/switzer.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Satoshi_Complete/Fonts/WEB/css/satoshi.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/assets/fonts.css">
 <style>
 *{box-sizing:border-box}html{font-smoothing:antialiased;-webkit-font-smoothing:antialiased}body{margin:0;font-family:'Switzer-Variable',Arial,sans-serif;background:var(--bg);color:var(--text);--bg:#fff;--text:#24201c;--accent:hsl(249, 42%, 47%);--on:#fff;--line:#dedede;--secondary:#f3f3f3;--feature:#eacb68;--feature-ink:#24201c}body[data-theme="1"]{--bg:#b9a8e2;--text:#29243d;--accent:#4c386d;--on:#fff;--line:#9481bc;--secondary:#cbbced;--feature:#ded3f5;--feature-ink:#29243d}body[data-theme="2"]{--bg:#000;--text:#f5f5f5;--accent:#e7a47e;--on:#21130d;--line:#353535;--secondary:#171717;--feature:#e7a47e;--feature-ink:#21130d}
@@ -98,7 +98,7 @@ function shatterAt(x,y){
     return {x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,vx:Math.cos(a)*v,vy:Math.sin(a)*v-65,size:.8+Math.random()*2.5,spin:Math.random()*10,phase:Math.random()*6.28};
   });
   // Immediate crack feedback, 85ms hold, then a small upward impulse and gravity.
-  const HOLD=.075,LIFT=.16,FALL=1.02,TOTAL=HOLD+LIFT+FALL+.085;
+  const HOLD=.575,LIFT=.16,FALL=1.02,TOTAL=HOLD+LIFT+FALL+.085;
   const clamp=v=>Math.max(0,Math.min(1,v));
   let frame=0,started=performance.now();
   const cleanup=()=>{cancelAnimationFrame(frame);canvas.remove();removeEventListener('resize',cleanup);if(stopShatter===cleanup)stopShatter=()=>{};};
@@ -216,8 +216,8 @@ function transitionFounder(i,focus=false,event){
     panel.getAnimations?.().forEach(a=>a.cancel());
     select(i,focus);activeFounder=i;
     if(panel.animate)panel.animate([{opacity:.65,transform:'translateY(5px)'},{opacity:.86,offset:.36,transform:'translateY(2px)'},{opacity:1,transform:'translateY(0)'}],
-      {duration:850,easing:'ease-in-out'});
-    scheduleSnapshot(1350);
+      {delay:500,duration:850,easing:'ease-in-out',fill:'backwards'});
+    scheduleSnapshot(1850);
   },0);
 }
 addEventListener('resize',()=>scheduleSnapshot(160));
