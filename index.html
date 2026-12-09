@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v16-photo-carousel">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v17-distinct-before-designs">
 <link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Switzer_Complete/Fonts/WEB/css/switzer.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Satoshi_Complete/Fonts/WEB/css/satoshi.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/assets/fonts.css">
 <style>
 *{box-sizing:border-box}html{font-smoothing:antialiased;-webkit-font-smoothing:antialiased}body{margin:0;font-family:'Switzer-Variable',Arial,sans-serif;background:var(--bg);color:var(--text);--bg:#fff;--text:#24201c;--accent:hsl(249, 42%, 47%);--on:#fff;--line:#dedede;--secondary:#f3f3f3;--feature:#eacb68;--feature-ink:#24201c}body[data-theme="1"]{--bg:#b9a8e2;--text:#29243d;--accent:#4c386d;--on:#fff;--line:#9481bc;--secondary:#cbbced;--feature:#ded3f5;--feature-ink:#29243d}body[data-theme="2"]{--bg:#000;--text:#f5f5f5;--accent:#e7a47e;--on:#21130d;--line:#353535;--secondary:#171717;--feature:#e7a47e;--feature-ink:#21130d}
@@ -177,13 +177,90 @@ body[data-theme="2"] .device-demo .disc-trigger{background:#fff;color:#161616;bo
  .device-demo .photo-site.contour .photo-nav,.device-demo .photo-site.fieldnote .photo-nav{margin:12% 6% 0}
  .device-demo .photo-site.contour .photo-copy,.device-demo .photo-site.fieldnote .photo-copy{width:86%;left:6%}
 }
+
+/* Quiet outer presentation. Only the device and two controls are visually prominent. */
+.device-demo .demo-title{margin:0 0 22px}
+.device-demo .demo-stage{margin-top:0;background:transparent;border:0;border-radius:0;padding:24px 0 8px;gap:26px}
+.device-demo .demo-controls{gap:12px}
+.device-demo .demo-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.device-demo .demo-reset{border:1px solid var(--line);width:32px;height:32px;font-size:18px}
+.device-demo .before-shop,.device-demo .before-catalog,.device-demo .before-corporate,.device-demo .before-travel{height:100%;overflow:hidden;background:#fff;color:#222;font-family:Arial,sans-serif}
+.device-demo .bs-promo{background:#477c42;color:white;text-align:center;font-size:.64em;font-weight:700;padding:1.5%}
+.device-demo .bs-nav,.device-demo .bc-nav,.device-demo .bco-nav,.device-demo .bt-nav{display:flex;justify-content:space-between;align-items:center;padding:2.5% 4%;gap:8px;font-size:.65em}
+.device-demo .bs-nav strong,.device-demo .bc-nav strong,.device-demo .bt-nav strong{font-size:2.1em}
+.device-demo .bs-nav strong{color:#44783d}
+.device-demo .bs-nav strong span{font-size:.4em;vertical-align:top}
+.device-demo .bs-hero{display:grid;grid-template-columns:1fr 1fr;gap:3%;padding:5% 4%;background:#e1f0d7;align-items:center}
+.device-demo .bs-hero h3{font-size:2.35em;line-height:1.08;margin:4% 0;color:#285c24}
+.device-demo .bs-tag{font-size:.65em;color:#c04524;font-weight:bold}
+.device-demo .bs-hero p{font-size:.85em;line-height:1.4}
+.device-demo .bs-cta{display:inline-block;margin-top:6%;padding:9px;background:#478a32;color:#fff;font-weight:bold;font-size:.7em}
+.device-demo .bs-photo{position:relative;height:clamp(110px,26cqw,220px);border:5px solid white}
+.device-demo .bs-photo img,.device-demo .bco-hero img,.device-demo .bt-deal img{width:100%;height:100%;object-fit:cover;display:block}
+.device-demo .bs-photo span{position:absolute;right:0;top:0;background:#eb6d24;color:white;padding:7px;font-weight:bold;font-size:.8em}
+.device-demo .bs-strip{display:flex;justify-content:space-around;padding:3%;font-size:.73em;font-weight:bold;border-top:1px solid #b6caa8}
+.device-demo .before-catalog{background:#f2f2f2}
+.device-demo .bc-nav{background:#fff;border-bottom:1px solid #ccc}
+.device-demo .bc-banner{background:#e34c31;color:white;font-size:.85em;font-weight:bold;text-align:center;padding:2%}
+.device-demo .before-catalog h3{text-align:center;font-size:1.55em;margin:3%}
+.device-demo .bc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;padding:0 4%}
+.device-demo .bc-product{background:#fff;padding:6%;border:1px solid #c9c9c9;font-size:.77em;line-height:1.5}
+.device-demo .bc-product img{display:block;width:100%;height:clamp(70px,14cqw,130px);object-fit:cover;margin-bottom:5%}
+.device-demo .bc-alt img{object-position:80% 50%;filter:saturate(.7)}
+.device-demo .bc-third img{object-position:20% 50%;filter:sepia(.25)}
+.device-demo .bc-product b,.device-demo .bc-product span{display:block}
+.device-demo .bc-product span{background:#e34c31;color:white;text-align:center;padding:4px;margin-top:5px}
+.device-demo .bc-product s{color:#999}
+.device-demo .bc-bottom{text-align:center;font-size:.65em;padding:3%}
+.device-demo .bco-contact{background:#223e61;color:#fff;text-align:right;padding:1.2% 4%;font-size:.6em}
+.device-demo .bco-nav strong{color:#233b5c;font-size:1.45em;line-height:1}
+.device-demo .bco-nav small{font-size:.45em;letter-spacing:.05em}
+.device-demo .bco-hero{height:60%;position:relative;overflow:hidden}
+.device-demo .bco-hero:after{content:"";position:absolute;inset:0;background:#162c4b85}
+.device-demo .bco-hero>div{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;padding:5%}
+.device-demo .bco-hero h3{font-family:Georgia,serif;font-size:2.4em;line-height:1.05;text-shadow:1px 2px 4px #000}
+.device-demo .bco-hero p{font-size:.9em;margin:3%}
+.device-demo .bco-hero span{background:#f1b340;color:#1e304b;font-size:.7em;font-weight:bold;padding:8px 12px}
+.device-demo .bco-services{display:flex;justify-content:space-around;gap:6px;padding:3%;font-size:.8em;color:#223e61}
+.device-demo .bco-services b{display:block;font-size:1.2em}
+.device-demo .before-travel{background:#eef4f9}
+.device-demo .bt-nav{background:#fff;color:#176caa}
+.device-demo .bt-nav strong span{font-size:.65em;color:#ff8e27}
+.device-demo .bt-hero{background:#167bb9;color:#fff;text-align:center;padding:4%}
+.device-demo .bt-hero h3{font-size:2.1em;line-height:1.1}
+.device-demo .bt-hero p{font-size:.8em;margin:3%}
+.device-demo .bt-search{display:flex;background:#fff;color:#444;border-radius:4px;padding:3px;gap:3px;font-size:.7em}
+.device-demo .bt-search span{flex:1;text-align:left;border:1px solid #ddd;padding:7px}
+.device-demo .bt-search b{background:#ff8e27;color:#fff;padding:7px 12px}
+.device-demo .bt-deal{margin:3% 4%;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid #c9d8e1;gap:3%;overflow:hidden;height:30%}
+.device-demo .bt-deal>div{padding:5% 2%;font-size:.8em}
+.device-demo .bt-deal span{color:#f06c14;font-size:.7em;font-weight:bold}
+.device-demo .bt-deal h4{margin:3px 0;font-size:1.1em}
+.device-demo .bt-deal b{display:inline-block;color:#1477b8;margin-top:4px}
+.device-demo .bt-bottom{text-align:center;font-size:.65em;color:#35749f}
+@media(max-width:767px){
+ .device-demo .demo-stage{padding:16px 0 4px;gap:20px}
+ .device-demo .before-shop,.device-demo .before-catalog,.device-demo .before-corporate,.device-demo .before-travel{padding-top:10%}
+ .device-demo .bs-nav>span,.device-demo .bc-nav>span,.device-demo .bco-nav>span,.device-demo .bt-nav>span{display:none}
+ .device-demo .bs-hero{grid-template-columns:1fr;padding:5%;gap:10px}
+ .device-demo .bs-photo{height:130px}
+ .device-demo .bs-hero h3{font-size:2em}
+ .device-demo .bs-strip{font-size:.62em}
+ .device-demo .bc-grid{grid-template-columns:1fr 1fr}
+ .device-demo .bc-third{display:none}
+ .device-demo .bc-product img{height:100px}
+ .device-demo .bco-hero{height:65%}
+ .device-demo .bco-hero h3{font-size:2em}
+ .device-demo .bt-hero h3{font-size:1.8em}
+ .device-demo .bt-search{flex-wrap:wrap}
+ .device-demo .bt-search b{width:100%}
+ .device-demo .bt-deal{grid-template-columns:1fr;grid-template-rows:100px 1fr;height:auto}
+}
 </style></head><body data-theme="0"><main><header><h1>Founders</h1><nav role="tablist" aria-label="Founders"><button id="t0" role="tab" aria-controls="profile">Madhav Trivedi</button><button id="t1" role="tab" aria-controls="profile">Chandraveer Singh Solanki</button><button id="t2" role="tab" aria-controls="profile">Theerth K.R.</button></nav></header><section id="profile" role="tabpanel"></section><section class="device-demo" aria-labelledby="demo-title">
-  <p class="demo-kicker">Interaction lab / 01</p>
   <h2 class="demo-title" id="demo-title">Break the bad design.</h2>
-  <p class="demo-description">A screen-bound glass transition. Insert the Silver Disc to break through the clutter and reveal a redesigned interface.</p>
   <div class="demo-stage">
     <div class="device-shell"><div class="device-lid"><div class="device-camera" aria-hidden="true"></div><div class="device-screen" id="demo-screen"><div class="screen-content" id="demo-content"></div></div></div><div class="device-base" aria-hidden="true"></div></div>
-    <div class="demo-controls"><button type="button" class="disc-trigger" id="demo-insert">Insert the Silver Disc</button><span class="demo-status" id="demo-status" aria-live="polite">Before — intentionally cluttered design</span><button type="button" class="demo-reset" id="demo-reset" aria-label="Next demo" title="Next demo">→</button></div>
+    <div class="demo-controls"><button type="button" class="disc-trigger" id="demo-insert">Insert the Silver Disc</button><span class="demo-sr-only" id="demo-status" aria-live="polite"></span><button type="button" class="demo-reset" id="demo-reset" aria-label="Next demo" title="Next demo">→</button></div>
   </div>
 </section></main><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script><script>
 const people=[{name:'Madhav Trivedi',accent:'#b5c96b',wash:'#edf0dd',ink:'#242822',description:'Selected creative and technical work, with professional experience at TAPECT and Spec Studio.',work:[['Interactive portfolio','Explore Madhav’s existing digital portfolio.','https://mahimator.netlify.app/'],['TAPECT · Dubai','Professional experience; specific contributions to be confirmed.'],['Spec Studio · Vadodara','Professional experience; specific contributions to be confirmed.']]},{name:'Chandraveer Singh Solanki',accent:'#b9a8e2',wash:'#eee8f7',ink:'#29243d',description:'Software projects and technical experiments. Selected case studies are being curated.',work:[['GitHub project archive','Explore existing repositories and development work.','https://github.com/Blackx16'],['Founders dossier','Existing website prototype.','https://blackx16.github.io/founders-dossier/']]},{name:'Theerth K.R.',accent:'#e7a47e',wash:'#f6e6da',ink:'#39261c',description:'Selected projects and professional experience will be added after review.',work:[['GitHub','Explore the public development profile.','https://github.com/theerthkr']]}];
@@ -421,9 +498,19 @@ const concepts=[
  {name:'Fieldnote / Travel',brand:'fieldnote',title:'Somewhere\nslower.',generic:'Discover your next adventure.',description:'A collection of remarkable places, for the curious traveller.',nav:'Places · Guides',cta:'Explore destinations',image:photo('photo-1470770841072-f978cf4d019e'),style:'fieldnote',label:'01 / The mountain edit'}
 ];
 function photoTag(d){return '<img crossorigin="anonymous" decoding="async" alt="" src="'+d.image+'">';}
+// Different plausible low-quality design patterns, rather than a recolored common template.
+function beforeMarkup(d){
+ const img=photoTag(d);
+ switch(d.style){
+ case 'verde':return '<div class="before-shop"><div class="bs-promo">FREE SHIPPING ON ORDERS OVER $49!</div><div class="bs-nav"><strong>verde<span>™</span></strong><span>SHOP　 ABOUT　 SALE　 CART (0)</span></div><div class="bs-hero"><div><span class="bs-tag">LIMITED TIME OFFER</span><h3>Transform your home with plants!</h3><p>Shop our huge selection of indoor plants. Find your perfect plant today!</p><span class="bs-cta">SHOP ALL PLANTS</span></div><div class="bs-photo">'+img+'<span>20% OFF</span></div></div><div class="bs-strip"><span>Free shipping</span><span>Premium quality</span><span>Easy returns</span></div></div>';
+ case 'forma':return '<div class="before-catalog"><div class="bc-nav"><strong>FORMA</strong><span>Home | Shop | Collections | Contact</span></div><div class="bc-banner">SUMMER SALE — UP TO 50% OFF</div><h3>Our best selling furniture</h3><div class="bc-grid"><div class="bc-product">'+img+'<b>Modern Chair</b><s>$299.00</s> <strong>$199.00</strong><span>Add to cart</span></div><div class="bc-product bc-alt">'+img+'<b>Designer Chair</b><strong>$249.00</strong><span>Shop now</span></div><div class="bc-product bc-third">'+img+'<b>Classic Chair</b><strong>$179.00</strong><span>Buy now</span></div></div><div class="bc-bottom">★★★★★　Our customers love us!　|　Sign up for offers</div></div>';
+ case 'relay':return '<div class="ai-slop"><div class="slop-nav"><strong>✦ relay</strong><span>Features　 About　 Contact</span><span class="slop-small">Get started</span></div><div class="slop-hero"><span class="slop-badge">✦ Introducing the next generation</span><h3>Unlock the future of audio.</h3><p>Experience the power of innovation with next-level wireless listening.</p><div class="slop-actions"><span>Get started →</span><span>Learn more</span></div></div><div class="slop-lower"><div>'+img+'</div><div><b>✦ Seamless experience</b><p>Everything you need, all in one place.</p></div><div><b>⚡ Premium quality</b><p>Discover a better way forward.</p></div></div></div>';
+ case 'contour':return '<div class="before-corporate"><div class="bco-contact">CALL US TODAY　 +1 (800) 555-0100</div><div class="bco-nav"><strong>CONTOUR<br><small>ARCHITECTURE &amp; DESIGN</small></strong><span>HOME　SERVICES　PROJECTS　ABOUT</span></div><div class="bco-hero">'+img+'<div><h3>Building your dreams, together.</h3><p>Quality. Experience. Excellence.</p><span>REQUEST A QUOTE</span></div></div><div class="bco-services"><div><b>01</b>Residential</div><div><b>02</b>Commercial</div><div><b>03</b>Interior design</div></div></div>';
+ default:return '<div class="before-travel"><div class="bt-nav"><strong>fieldnote<span>✈</span></strong><span>Destinations　 Packages　 Deals</span></div><div class="bt-hero"><h3>Your next adventure starts here!</h3><p>Discover amazing destinations at unbeatable prices.</p><div class="bt-search"><span>Where to? ▾</span><span>Dates ▾</span><b>Search</b></div></div><div class="bt-deal">'+img+'<div><span>HOT DEAL</span><h4>Mountain escapes</h4><p>From $499 per person</p><b>Book now →</b></div></div><div class="bt-bottom">Top destinations　 •　 Best price guaranteed</div></div>';
+ }
+}
 const demoCases=concepts.map(d=>({
- name:d.name,
- bad:'<div class="ai-slop"><div class="slop-nav"><strong>✦ '+d.brand+'</strong><span>Features &nbsp; About &nbsp; Contact</span><span class="slop-small">Get started</span></div><div class="slop-hero"><span class="slop-badge">✦ Introducing the next generation</span><h3>'+d.generic+'</h3><p>'+d.description+' Experience the power of innovation and unlock endless possibilities.</p><div class="slop-actions"><span>Get started →</span><span>Learn more</span></div></div><div class="slop-lower"><div>'+photoTag(d)+'</div><div><b>✦ Seamless experience</b><p>Everything you need, all in one place.</p></div><div><b>⚡ Designed for you</b><p>Discover a better way forward.</p></div></div></div>',
+ name:d.name,bad:beforeMarkup(d),
  good:'<div class="photo-site '+d.style+'"><div class="photo-nav"><strong>'+d.brand+'</strong><span>'+d.nav+'</span></div><div class="photo-hero"><div class="photo-copy"><h3>'+d.title.replace('\n','<br>')+'</h3><p>'+d.description+'</p><span class="photo-cta">'+d.cta+' ↗</span></div><div class="photo-image">'+photoTag(d)+'<span>'+d.label+'</span></div></div></div>'
 }));
 let caseIndex=Math.floor(Math.random()*demoCases.length),previousImpact=null;
@@ -457,7 +544,7 @@ function prepareDemo(delay=100){
 }
 function resetDemo(){
   ++demoGeneration;clearTimeout(demoTimer);demoStop();demoBusy=false;demoClean=false;demoContent.innerHTML=demoCases[caseIndex].bad;
-  demoReset.disabled=false;demoInsert.disabled=false;demoStatus.textContent=demoCases[caseIndex].name+' · Before';prepareDemo();
+  demoReset.disabled=false;demoInsert.disabled=false;demoStatus.textContent='Original design ready';prepareDemo();
 }
 const demoInsert=document.querySelector('#demo-insert');
 demoInsert.addEventListener('click',async event=>{
@@ -474,7 +561,7 @@ demoInsert.addEventListener('click',async event=>{
   }
   if(token!==demoGeneration)return;
   demoContent.innerHTML=demoCases[caseIndex].good;demoClean=true;
-  demoStatus.textContent=demoCases[caseIndex].name+' · After';
+  demoStatus.textContent='Redesigned website revealed';
   const finish=()=>{demoBusy=false;demoReset.disabled=false;};
   if(reduced||!cached){finish();return;}
   try{demoStop=renderShatter({x,y,w,h,cached,host:demoScreen,onComplete:finish})||(()=>{});}catch(err){console.warn('Device shatter skipped',err);finish();}
