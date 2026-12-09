@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v12-shorter-hold">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v13-responsive-device-demo">
 <link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Switzer_Complete/Fonts/WEB/css/switzer.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Satoshi_Complete/Fonts/WEB/css/satoshi.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/assets/fonts.css">
 <style>
 *{box-sizing:border-box}html{font-smoothing:antialiased;-webkit-font-smoothing:antialiased}body{margin:0;font-family:'Switzer-Variable',Arial,sans-serif;background:var(--bg);color:var(--text);--bg:#fff;--text:#24201c;--accent:hsl(249, 42%, 47%);--on:#fff;--line:#dedede;--secondary:#f3f3f3;--feature:#eacb68;--feature-ink:#24201c}body[data-theme="1"]{--bg:#b9a8e2;--text:#29243d;--accent:#4c386d;--on:#fff;--line:#9481bc;--secondary:#cbbced;--feature:#ded3f5;--feature-ink:#29243d}body[data-theme="2"]{--bg:#000;--text:#f5f5f5;--accent:#e7a47e;--on:#21130d;--line:#353535;--secondary:#171717;--feature:#e7a47e;--feature-ink:#21130d}
@@ -10,7 +10,75 @@ main{max-width:1220px;margin:auto;padding:28px clamp(20px,5vw,64px) 64px}h1,h2,h
 .shatter-overlay{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none;display:block}
 @media(prefers-reduced-motion:reduce){.shatter-overlay{display:none}}
 
-</style></head><body data-theme="0"><main><header><h1>Founders</h1><nav role="tablist" aria-label="Founders"><button id="t0" role="tab" aria-controls="profile">Madhav Trivedi</button><button id="t1" role="tab" aria-controls="profile">Chandraveer Singh Solanki</button><button id="t2" role="tab" aria-controls="profile">Theerth K.R.</button></nav></header><section id="profile" role="tabpanel"></section></main><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script><script>
+
+/* Responsive device demonstration; styles isolated from profile content. */
+.device-demo{margin-top:88px;padding-top:30px;border-top:1px solid var(--line)}
+.device-demo .demo-kicker{font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+.device-demo .demo-title{font-size:clamp(32px,5vw,60px);font-weight:650;letter-spacing:-.055em;line-height:1.03;margin:12px 0}
+.device-demo .demo-description{max-width:56ch;font-size:16px;line-height:1.6;opacity:.85}
+.device-demo .demo-stage{margin-top:30px;padding:34px 24px 24px;background:var(--secondary);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.device-demo .device-shell{width:min(100%,820px);display:flex;flex-direction:column;align-items:center}
+.device-demo .device-lid{position:relative;width:94%;padding:12px 10px 15px;background:#15171b;border:1px solid #62666d;border-radius:17px 17px 7px 7px;box-shadow:0 16px 34px #0003}
+.device-demo .device-camera{height:4px;width:4px;border-radius:50%;background:#747982;position:absolute;top:4px;left:calc(50% - 2px)}
+.device-demo .device-screen{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/10;background:#fff;border-radius:5px;color:#171b1a;font-family:Arial,sans-serif;container-type:inline-size}
+.device-demo .device-base{width:100%;height:14px;border-radius:2px 2px 48% 48%;background:linear-gradient(#c3c5cb,#80848b);box-shadow:0 8px 15px #0002}
+.device-demo .device-base:before{content:"";display:block;margin:auto;width:13%;height:5px;border-radius:0 0 8px 8px;background:#787c84}
+.device-demo .screen-content{position:absolute;inset:0;overflow:hidden;font-size:clamp(10px,2.1cqw,17px);background:#fff}
+.device-demo .bad-site{height:100%;background:#fffbc5;color:#34178b;padding:3%;font-family:Georgia,serif;overflow:hidden}
+.device-demo .bad-top{display:flex;align-items:center;justify-content:space-between;gap:5px;background:#ff77bc;color:#080078;border:3px ridge #46faff;padding:2%}
+.device-demo .bad-top strong{font-size:1.4em;font-style:italic;text-shadow:1px 1px #ff0}
+.device-demo .bad-top span{font-size:.78em;text-decoration:underline}
+.device-demo .bad-banner{background:#fffa00;color:#de0000;text-align:center;border:2px dashed #f00000;font-weight:bold;margin:2% 0;padding:1%;font-size:.82em}
+.device-demo .bad-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:3%;align-items:center}
+.device-demo .bad-site h3{font-size:2.5em;line-height:1.02;color:#c800a3;text-shadow:2px 2px #88ff10;letter-spacing:-.03em}
+.device-demo .bad-site p{font-size:.95em;line-height:1.25;margin:4% 0}
+.device-demo .bad-art{min-height:120px;background:repeating-linear-gradient(40deg,#04e4ff 0 12px,#65ff23 12px 24px,#ff6aba 24px 36px);border:4px double #7928ed;display:grid;place-items:center;color:#34006c;font-weight:bold;font-size:2.4em;transform:rotate(-3deg)}
+.device-demo .demo-break{display:inline-block;font-family:Arial,sans-serif;font-size:1em;font-weight:800;color:#ff0;background:#ed001a;border:3px outset #ff0;padding:8px 12px;border-radius:0;cursor:pointer}
+.device-demo .bad-footer{display:flex;gap:5px;justify-content:space-around;margin-top:4%;color:#080078;font-size:.8em}
+.device-demo .bad-footer span{background:#aaff64;border:2px solid #6f00bd;padding:3px}
+.device-demo .clean-site{height:100%;background:#f5f3ec;color:#1e302a;padding:5%;overflow:hidden}
+.device-demo .clean-top{display:flex;justify-content:space-between;align-items:center;font-size:.8em;border-bottom:1px solid #bac5bb;padding-bottom:3%}
+.device-demo .clean-brand{font-size:1.4em;font-weight:750;letter-spacing:-.07em}
+.device-demo .clean-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;align-items:center;padding:6% 0}
+.device-demo .clean-label{font-size:.65em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#526e5b}
+.device-demo .clean-site h3{font-size:3em;line-height:.98;letter-spacing:-.07em;font-weight:650;margin:4% 0}
+.device-demo .clean-site p{font-size:.86em;line-height:1.5;color:#50645a}
+.device-demo .clean-pill{display:inline-block;margin-top:6%;padding:7px 13px;background:#234c3b;color:#fff;border-radius:30px;font-size:.75em}
+.device-demo .clean-art{aspect-ratio:1;position:relative;overflow:hidden;border-radius:50% 50% 10px 10px;background:#bed1b2;display:grid;place-items:center}
+.device-demo .clean-art:before{content:"";width:75%;height:75%;border:1px solid #f3f6e5;border-radius:50%;position:absolute;transform:translate(24%,-21%)}
+.device-demo .clean-art svg{width:80%;height:80%;position:relative}
+.device-demo .clean-bottom{display:flex;justify-content:space-between;border-top:1px solid #bac5bb;padding-top:3%;font-size:.7em;color:#526e5b}
+.device-demo .demo-controls{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.device-demo .demo-status{font-size:12px;opacity:.8}
+.device-demo .demo-reset{border:1px solid var(--line);border-radius:24px;padding:9px 16px;background:var(--bg);color:var(--text)}
+.device-demo .demo-reset:disabled{opacity:.4;cursor:default}
+@media(max-width:767px){
+ .device-demo{margin-top:64px}
+ .device-demo .demo-stage{padding:24px 10px 18px}
+ .device-demo .device-shell{width:min(100%,290px)}
+ .device-demo .device-lid{width:100%;padding:7px;background:#17191d;border-radius:35px;box-shadow:0 14px 28px #0004}
+ .device-demo .device-screen{aspect-ratio:9/18.5;border-radius:28px}
+ .device-demo .device-camera{z-index:8;top:12px;width:48px;height:12px;left:calc(50% - 24px);border-radius:10px;background:#17191d;pointer-events:none}
+ .device-demo .device-base{display:none}
+ .device-demo .screen-content{font-size:clamp(11px,4.8cqw,15px)}
+ .device-demo .bad-site,.device-demo .clean-site{padding:12% 6% 5%}
+ .device-demo .bad-top span,.device-demo .clean-top>span:last-child{display:none}
+ .device-demo .bad-layout,.device-demo .clean-layout{grid-template-columns:1fr;gap:10px}
+ .device-demo .bad-art{min-height:88px;font-size:1.8em;transform:rotate(-2deg);margin:4% 0}
+ .device-demo .bad-site h3{font-size:2.3em}
+ .device-demo .clean-site h3{font-size:2.7em}
+ .device-demo .clean-art{aspect-ratio:1.45;max-height:170px}
+ .device-demo .clean-layout{padding:7% 0}
+}
+</style></head><body data-theme="0"><main><header><h1>Founders</h1><nav role="tablist" aria-label="Founders"><button id="t0" role="tab" aria-controls="profile">Madhav Trivedi</button><button id="t1" role="tab" aria-controls="profile">Chandraveer Singh Solanki</button><button id="t2" role="tab" aria-controls="profile">Theerth K.R.</button></nav></header><section id="profile" role="tabpanel"></section><section class="device-demo" aria-labelledby="demo-title">
+  <p class="demo-kicker">Interaction lab / 01</p>
+  <h2 class="demo-title" id="demo-title">Break the bad design.</h2>
+  <p class="demo-description">A screen-bound glass transition. Tap the button inside the device to break through the clutter and reveal a redesigned interface.</p>
+  <div class="demo-stage">
+    <div class="device-shell"><div class="device-lid"><div class="device-camera" aria-hidden="true"></div><div class="device-screen" id="demo-screen"><div class="screen-content" id="demo-content"></div></div></div><div class="device-base" aria-hidden="true"></div></div>
+    <div class="demo-controls"><span class="demo-status" id="demo-status" aria-live="polite">Before — intentionally cluttered design</span><button type="button" class="demo-reset" id="demo-reset" disabled>Reset demo</button></div>
+  </div>
+</section></main><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script><script>
 const people=[{name:'Madhav Trivedi',accent:'#b5c96b',wash:'#edf0dd',ink:'#242822',description:'Selected creative and technical work, with professional experience at TAPECT and Spec Studio.',work:[['Interactive portfolio','Explore Madhav’s existing digital portfolio.','https://mahimator.netlify.app/'],['TAPECT · Dubai','Professional experience; specific contributions to be confirmed.'],['Spec Studio · Vadodara','Professional experience; specific contributions to be confirmed.']]},{name:'Chandraveer Singh Solanki',accent:'#b9a8e2',wash:'#eee8f7',ink:'#29243d',description:'Software projects and technical experiments. Selected case studies are being curated.',work:[['GitHub project archive','Explore existing repositories and development work.','https://github.com/Blackx16'],['Founders dossier','Existing website prototype.','https://blackx16.github.io/founders-dossier/']]},{name:'Theerth K.R.',accent:'#e7a47e',wash:'#f6e6da',ink:'#39261c',description:'Selected projects and professional experience will be added after review.',work:[['GitHub','Explore the public development profile.','https://github.com/theerthkr']]}];
 people[0].projects=[["Intelligent Document Processing","Enterprise Automation · Applied AI","A document processing system designed to automate the extraction, classification, and validation of information from invoices, purchase orders, and financial documents. Built to reduce manual administrative work and integrate structured information into existing business workflows."],["HelloScan","Computer Vision · Business Data Automation","A mobile information capture solution that converts physical business cards into structured digital records. Combining automated recognition, data extraction, and validation, the application addresses practical requirements in lead acquisition, corporate networking, and customer information management."],["Essential Moments & Essential Me","Brand Identity · Digital Experience · Product Design","A combined exploration of brand identity and consumer-focused digital experiences, integrating visual communication, interface design, and personalized interactions. The projects demonstrate how cohesive design systems can translate brand values into engaging, functional customer experiences."],["GOLDD1080","Digital Systems · Information Architecture · Accessibility","An integrated personal management environment bringing productivity, cognition, emotional awareness, health, and daily responsibilities into a unified digital system. Designed to simplify complex information through intuitive interfaces, personalized visualization, and accessibility-driven interactions."],["ESRT–ALOU","Robotics · Embedded Technology · SSIP Innovation Project","An interdisciplinary initiative exploring emotional support through an interactive robotic companion. Combining hardware, software, and human-centered design, the project demonstrates the integration of digital intelligence into physical products."]];people[0].experience=[["TAPECT","Dubai, United Arab Emirates"],["Spec Studio","Vadodara, India"]];
 
@@ -43,14 +111,19 @@ function scheduleSnapshot(delay=80){
 }
 function shatterAt(x,y){
   stopShatter();
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const w=innerWidth,h=innerHeight;
   const cached=snapshot&&snapshot.founder===activeFounder&&snapshot.w===w&&snapshot.h===h&&snapshot.sx===scrollX&&snapshot.sy===scrollY?snapshot.image:null;
+  stopShatter=renderShatter({x,y,w,h,cached,host:document.body})||(()=>{});
+}
+// Shared, framework-independent renderer. Coordinates are local to host.
+// A non-body host must be positioned and clip overflow.
+function renderShatter({x,y,w,h,cached,host,onComplete=()=>{}}){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||w<2||h<2){onComplete();return;}
   const canvas=document.createElement('canvas');canvas.className='shatter-overlay';canvas.setAttribute('aria-hidden','true');
+  if(host!==document.body)Object.assign(canvas.style,{position:'absolute',zIndex:'5',borderRadius:'inherit'});
   const scale=Math.min(devicePixelRatio||1,1.5,1600/w,1200/h);
   canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
-  const ctx=canvas.getContext('2d');if(!ctx)return;
-  const bg=getComputedStyle(document.body).backgroundColor;
+  const ctx=canvas.getContext('2d');if(!ctx){onComplete();return;}
   x=Math.max(1,Math.min(w-1,x));y=Math.max(1,Math.min(h-1,y));
   const count=(w<700?9:13)+Math.floor(Math.random()*6), offset=Math.random()*Math.PI*2;
   const angles=Array.from({length:count},(_,i)=>((offset+(i+Math.random()*.92)*Math.PI*2/count)%(Math.PI*2)));
@@ -101,8 +174,9 @@ function shatterAt(x,y){
   const HOLD=.2875,LIFT=.16,FALL=1.02,TOTAL=HOLD+LIFT+FALL+.085;
   const clamp=v=>Math.max(0,Math.min(1,v));
   let frame=0,started=performance.now();
-  const cleanup=()=>{cancelAnimationFrame(frame);canvas.remove();removeEventListener('resize',cleanup);if(stopShatter===cleanup)stopShatter=()=>{};};
-  stopShatter=cleanup;addEventListener('resize',cleanup,{once:true});document.body.append(canvas);
+  let ended=false;
+  const cleanup=()=>{if(ended)return;ended=true;cancelAnimationFrame(frame);canvas.remove();removeEventListener('resize',cleanup);onComplete();};
+  addEventListener('resize',cleanup,{once:true});host.append(canvas);
   function draw(now){
     const t=Math.max(0,(now-started)/1000);
     ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
@@ -197,6 +271,7 @@ function shatterAt(x,y){
     if(t<TOTAL)frame=requestAnimationFrame(draw);else cleanup();
   }
   draw(started);
+  return cleanup;
 }
 function transitionFounder(i,focus=false,event){
   if(i===pendingFounder)return;
@@ -226,4 +301,52 @@ addEventListener('load',()=>scheduleSnapshot());
 if(document.fonts)document.fonts.ready.then(()=>scheduleSnapshot());
 
 tabs.forEach((t,i)=>{t.addEventListener('click',e=>transitionFounder(i,false,e));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%3;else if(e.key==='ArrowLeft')n=(i+2)%3;else if(e.key==='Home')n=0;else if(e.key==='End')n=2;else return;e.preventDefault();transitionFounder(n,true)})});transitionFounder(0);
+
+/* Device demo: independent state, same fracture renderer, local cached texture. */
+const demoScreen=document.querySelector('#demo-screen'),demoContent=document.querySelector('#demo-content'),demoReset=document.querySelector('#demo-reset'),demoStatus=document.querySelector('#demo-status');
+const badDemo='<div class="bad-site"><div class="bad-top"><strong>VERDE!!!</strong><span>HOME | ABOUT | MORE | SALE</span></div><div class="bad-banner">★ WELCOME!!! BEST PLANTS ONLINE!!! ★</div><div class="bad-layout"><div><h3>PLANTS!!! FOR EVERYONE!</h3><p>Big selection! Amazing offers!! Make your home look GOOD today!!!</p><button type="button" class="demo-break" data-break>FIX THIS WEBSITE!</button></div><div class="bad-art" aria-hidden="true">HOT<br>DEAL!</div></div><div class="bad-footer"><span>NEW!!!</span><span>CLICK HERE</span><span>100% AMAZING</span></div></div>';
+const goodDemo='<div class="clean-site"><div class="clean-top"><span class="clean-brand">verde.</span><span>Collection &nbsp; · &nbsp; Our story</span></div><div class="clean-layout"><div><div class="clean-label">Grow at your own pace</div><h3>A little more green.</h3><p>Thoughtfully selected plants for quieter, greener spaces.</p><span class="clean-pill">Explore the collection</span></div><div class="clean-art" aria-hidden="true"><svg viewBox="0 0 150 150" fill="none"><path d="M75 105V32M75 73C44 72 31 55 29 33C56 31 72 50 75 73ZM75 58C78 33 96 18 124 19C120 43 99 59 75 58ZM75 92C99 93 114 77 118 56C94 55 78 68 75 92Z" stroke="#315a42" stroke-width="3" fill="#568764"/><path d="M51 103H99L91 137H59Z" fill="#b46f4e"/><path d="M48 103H102V111H48Z" fill="#d48e68"/></svg></div></div><div class="clean-bottom"><span>Considered living.</span><span>Est. 2026</span></div></div>';
+let demoTexture=null,demoGeneration=0,demoTimer=0,demoStop=()=>{},demoBusy=false,demoClean=false;
+function prepareDemo(delay=100){
+  const token=++demoGeneration;clearTimeout(demoTimer);demoTexture=null;
+  if(demoBusy||demoClean||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  demoTimer=setTimeout(async()=>{
+    if(token!==demoGeneration||typeof html2canvas!=='function')return;
+    const w=demoScreen.clientWidth,h=demoScreen.clientHeight;
+    if(w<2||h<2)return;
+    try{
+      const image=await html2canvas(demoContent,{width:w,height:h,scale:Math.min(devicePixelRatio||1,1.5,1000/w,1000/h),backgroundColor:'#fff',logging:false,useCORS:true});
+      if(token===demoGeneration&&!demoBusy&&!demoClean&&w===demoScreen.clientWidth&&h===demoScreen.clientHeight)demoTexture={image,w,h};
+    }catch(err){console.warn('Device texture unavailable',err);}
+  },delay);
+}
+function resetDemo(){
+  ++demoGeneration;clearTimeout(demoTimer);demoStop();demoBusy=false;demoClean=false;demoContent.innerHTML=badDemo;
+  demoReset.disabled=true;demoStatus.textContent='Before — intentionally cluttered design';prepareDemo();
+}
+demoContent.addEventListener('click',async event=>{
+  const trigger=event.target.closest('[data-break]');
+  if(!trigger||demoBusy||demoClean)return;
+  demoBusy=true;++demoGeneration;clearTimeout(demoTimer);
+  const w=demoScreen.clientWidth,h=demoScreen.clientHeight,r=demoScreen.getBoundingClientRect(),tr=trigger.getBoundingClientRect();
+  const x=(event.detail?event.clientX:tr.left+tr.width/2)-r.left,y=(event.detail?event.clientY:tr.top+tr.height/2)-r.top;
+  let cached=demoTexture&&demoTexture.w===w&&demoTexture.h===h?demoTexture.image:null;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const token=demoGeneration;
+  if(!cached&&!reduced&&typeof html2canvas==='function'){
+    // Rare cache miss: capture the old content before replacing it.
+    try{cached=await html2canvas(demoContent,{width:w,height:h,scale:1,backgroundColor:'#fff',logging:false,useCORS:true});}catch(err){console.warn('Device capture failed',err);}
+  }
+  if(token!==demoGeneration)return;
+  demoContent.innerHTML=goodDemo;demoClean=true;
+  demoStatus.textContent='After — refined design';
+  const finish=()=>{demoBusy=false;demoReset.disabled=false;};
+  if(reduced||!cached){finish();return;}
+  try{demoStop=renderShatter({x,y,w,h,cached,host:demoScreen,onComplete:finish})||(()=>{});}catch(err){console.warn('Device shatter skipped',err);finish();}
+});
+demoReset.addEventListener('click',resetDemo);
+resetDemo();
+addEventListener('load',()=>prepareDemo());
+if(document.fonts)document.fonts.ready.then(()=>prepareDemo());
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(demoBusy){++demoGeneration;demoStop();demoBusy=false;if(demoClean)demoReset.disabled=false;else prepareDemo();}else prepareDemo();}).observe(demoScreen);
 </script></body></html>
