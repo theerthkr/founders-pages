@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v15-disc-variety">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Founders</title><meta name="shatter-version" content="v16-photo-carousel">
 <link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Switzer_Complete/Fonts/WEB/css/switzer.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/Satoshi_Complete/Fonts/WEB/css/satoshi.css"><link rel="stylesheet" href="https://blackx16.github.io/silver-disc-typography/assets/fonts.css">
 <style>
 *{box-sizing:border-box}html{font-smoothing:antialiased;-webkit-font-smoothing:antialiased}body{margin:0;font-family:'Switzer-Variable',Arial,sans-serif;background:var(--bg);color:var(--text);--bg:#fff;--text:#24201c;--accent:hsl(249, 42%, 47%);--on:#fff;--line:#dedede;--secondary:#f3f3f3;--feature:#eacb68;--feature-ink:#24201c}body[data-theme="1"]{--bg:#b9a8e2;--text:#29243d;--accent:#4c386d;--on:#fff;--line:#9481bc;--secondary:#cbbced;--feature:#ded3f5;--feature-ink:#29243d}body[data-theme="2"]{--bg:#000;--text:#f5f5f5;--accent:#e7a47e;--on:#21130d;--line:#353535;--secondary:#171717;--feature:#e7a47e;--feature-ink:#21130d}
@@ -120,13 +120,70 @@ body[data-theme="2"] .device-demo .disc-trigger{background:#fff;color:#161616;bo
 .device-demo .case-site .clean-pill{background:var(--case-ink);color:var(--case-bg)}
 .device-demo .case-site .art-caption{color:var(--case-ink);mix-blend-mode:normal}
 @media(max-width:767px){.device-demo .bad-art img{max-height:100px}.device-demo .case-site .clean-art img{width:80%;height:90%}}
+
+.device-demo .demo-reset{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;font-size:20px;line-height:1;border:1px solid var(--line);background:transparent}
+.device-demo .demo-reset:hover:not(:disabled){background:var(--bg)}
+.device-demo .ai-slop{height:100%;overflow:hidden;color:#fff;background:linear-gradient(135deg,#21124e,#6233ba 52%,#a753e9);font-family:Arial,sans-serif;padding:3.5% 5%}
+.device-demo .slop-nav{display:flex;justify-content:space-between;align-items:center;font-size:.73em;gap:8px}
+.device-demo .slop-nav strong{font-size:1.25em}
+.device-demo .slop-small,.device-demo .slop-actions span{background:#fff;color:#6633b8;border-radius:999px;padding:6px 11px;font-weight:bold}
+.device-demo .slop-hero{text-align:center;padding:5% 4% 3%}
+.device-demo .slop-badge{font-size:.68em;background:#ffffff28;border:1px solid #ffffff55;border-radius:99px;padding:4px 9px}
+.device-demo .slop-hero h3{font-size:clamp(22px,5.8cqw,49px);line-height:1.04;margin:3% auto 2%;max-width:16ch;letter-spacing:-.04em;font-weight:800}
+.device-demo .slop-hero p{font-size:.82em;line-height:1.4;max-width:49ch;margin:auto;color:#f2e8ff}
+.device-demo .slop-actions{display:flex;justify-content:center;gap:7px;margin:3% auto;font-size:.76em}
+.device-demo .slop-actions span+span{background:#ffffff14;color:#fff;border:1px solid #ffffff55}
+.device-demo .slop-lower{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.device-demo .slop-lower>div{border:1px solid #ffffff44;border-radius:12px;padding:8px;background:#ffffff15;overflow:hidden;font-size:.72em}
+.device-demo .slop-lower img{width:100%;height:75px;object-fit:cover;border-radius:6px;display:block}
+.device-demo .slop-lower p{margin-top:5px;font-size:.85em;color:#eee2ff}
+.device-demo .photo-site{height:100%;overflow:hidden;display:flex;flex-direction:column;padding:4% 5%;background:#f8f7f2;color:#202520;font-family:'Switzer-Variable',sans-serif}
+.device-demo .photo-nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid currentColor;padding-bottom:2%;gap:10px;font-size:.72em}
+.device-demo .photo-nav strong{font-family:'Satoshi-Variable',sans-serif;font-size:1.8em;letter-spacing:-.07em}
+.device-demo .photo-hero{flex:1;min-height:0;display:grid;grid-template-columns:.95fr 1.05fr;gap:5%;align-items:center;padding-top:3%}
+.device-demo .photo-copy h3{font-family:'Satoshi-Variable',sans-serif;font-size:clamp(24px,7.2cqw,60px);line-height:.96;letter-spacing:-.07em;font-weight:650;margin:0 0 5%}
+.device-demo .photo-copy p{font-size:.88em;line-height:1.5;max-width:28ch;opacity:.8}
+.device-demo .photo-cta{display:inline-block;font-size:.76em;border-bottom:1px solid currentColor;padding-bottom:4px;margin-top:8%}
+.device-demo .photo-image{height:100%;min-height:0;position:relative;overflow:hidden;background:#d4d2c6}
+.device-demo .photo-image img{width:100%;height:100%;object-fit:cover;display:block}
+.device-demo .photo-image span{position:absolute;bottom:8px;left:8px;color:#fff;background:#0008;padding:4px 6px;font-size:.6em;font-family:'GeistMono-Regular',monospace}
+.device-demo .photo-site.forma{background:#eee9df;color:#28231d}
+.device-demo .photo-site.forma .photo-hero{grid-template-columns:1.2fr .8fr}
+.device-demo .photo-site.forma .photo-image{grid-column:1;grid-row:1}
+.device-demo .photo-site.forma .photo-copy{grid-column:2;grid-row:1}
+.device-demo .photo-site.relay{background:#111216;color:#f6f6f6}
+.device-demo .photo-site.relay .photo-image{border-radius:2px;background:#d4b51a}
+.device-demo .photo-site.contour,.device-demo .photo-site.fieldnote{padding:0;position:relative;color:white;background:#242721}
+.device-demo .photo-site.contour .photo-nav,.device-demo .photo-site.fieldnote .photo-nav{position:relative;z-index:2;margin:4% 5% 0}
+.device-demo .photo-site.contour .photo-hero,.device-demo .photo-site.fieldnote .photo-hero{display:block;padding:0}
+.device-demo .photo-site.contour .photo-image,.device-demo .photo-site.fieldnote .photo-image{position:absolute;inset:0}
+.device-demo .photo-site.contour .photo-image:after,.device-demo .photo-site.fieldnote .photo-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0001),linear-gradient(#0006,transparent 30%)}
+.device-demo .photo-site.contour .photo-copy,.device-demo .photo-site.fieldnote .photo-copy{position:absolute;z-index:2;bottom:12%;left:5%;width:70%}
+.device-demo .photo-site.fieldnote .photo-copy h3{font-weight:450}
+@media(max-width:767px){
+ .device-demo .ai-slop{padding:12% 6% 5%}
+ .device-demo .slop-nav>span:nth-child(2){display:none}
+ .device-demo .slop-hero{padding:10% 0 5%}
+ .device-demo .slop-hero h3{font-size:clamp(22px,11cqw,32px)}
+ .device-demo .slop-lower{grid-template-columns:1fr 1fr}
+ .device-demo .slop-lower>div:first-child{grid-column:1/-1}
+ .device-demo .slop-lower img{height:100px}
+ .device-demo .photo-site{padding:12% 6% 5%}
+ .device-demo .photo-nav{font-size:.65em;padding-bottom:5%}
+ .device-demo .photo-hero,.device-demo .photo-site.forma .photo-hero{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:12px;padding-top:6%}
+ .device-demo .photo-site.forma .photo-image{grid-column:1;grid-row:2}
+ .device-demo .photo-site.forma .photo-copy{grid-column:1;grid-row:1}
+ .device-demo .photo-copy h3{font-size:clamp(26px,12cqw,38px)}
+ .device-demo .photo-site.contour .photo-nav,.device-demo .photo-site.fieldnote .photo-nav{margin:12% 6% 0}
+ .device-demo .photo-site.contour .photo-copy,.device-demo .photo-site.fieldnote .photo-copy{width:86%;left:6%}
+}
 </style></head><body data-theme="0"><main><header><h1>Founders</h1><nav role="tablist" aria-label="Founders"><button id="t0" role="tab" aria-controls="profile">Madhav Trivedi</button><button id="t1" role="tab" aria-controls="profile">Chandraveer Singh Solanki</button><button id="t2" role="tab" aria-controls="profile">Theerth K.R.</button></nav></header><section id="profile" role="tabpanel"></section><section class="device-demo" aria-labelledby="demo-title">
   <p class="demo-kicker">Interaction lab / 01</p>
   <h2 class="demo-title" id="demo-title">Break the bad design.</h2>
   <p class="demo-description">A screen-bound glass transition. Insert the Silver Disc to break through the clutter and reveal a redesigned interface.</p>
   <div class="demo-stage">
     <div class="device-shell"><div class="device-lid"><div class="device-camera" aria-hidden="true"></div><div class="device-screen" id="demo-screen"><div class="screen-content" id="demo-content"></div></div></div><div class="device-base" aria-hidden="true"></div></div>
-    <div class="demo-controls"><button type="button" class="disc-trigger" id="demo-insert">Insert the Silver Disc</button><span class="demo-status" id="demo-status" aria-live="polite">Before — intentionally cluttered design</span><button type="button" class="demo-reset" id="demo-reset" disabled>Next website</button></div>
+    <div class="demo-controls"><button type="button" class="disc-trigger" id="demo-insert">Insert the Silver Disc</button><span class="demo-status" id="demo-status" aria-live="polite">Before — intentionally cluttered design</span><button type="button" class="demo-reset" id="demo-reset" aria-label="Next demo" title="Next demo">→</button></div>
   </div>
 </section></main><script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script><script>
 const people=[{name:'Madhav Trivedi',accent:'#b5c96b',wash:'#edf0dd',ink:'#242822',description:'Selected creative and technical work, with professional experience at TAPECT and Spec Studio.',work:[['Interactive portfolio','Explore Madhav’s existing digital portfolio.','https://mahimator.netlify.app/'],['TAPECT · Dubai','Professional experience; specific contributions to be confirmed.'],['Spec Studio · Vadodara','Professional experience; specific contributions to be confirmed.']]},{name:'Chandraveer Singh Solanki',accent:'#b9a8e2',wash:'#eee8f7',ink:'#29243d',description:'Software projects and technical experiments. Selected case studies are being curated.',work:[['GitHub project archive','Explore existing repositories and development work.','https://github.com/Blackx16'],['Founders dossier','Existing website prototype.','https://blackx16.github.io/founders-dossier/']]},{name:'Theerth K.R.',accent:'#e7a47e',wash:'#f6e6da',ink:'#39261c',description:'Selected projects and professional experience will be added after review.',work:[['GitHub','Explore the public development profile.','https://github.com/theerthkr']]}];
@@ -354,23 +411,22 @@ tabs.forEach((t,i)=>{t.addEventListener('click',e=>transitionFounder(i,false,e))
 
 /* Device demo: independent state, same fracture renderer, local cached texture. */
 const demoScreen=document.querySelector('#demo-screen'),demoContent=document.querySelector('#demo-content'),demoReset=document.querySelector('#demo-reset'),demoStatus=document.querySelector('#demo-status');
-const badDemo='<div class="bad-site"><div class="bad-top"><strong>VERDE!!!</strong><span>HOME | ABOUT | MORE | SALE</span></div><div class="bad-banner">★ WELCOME!!! BEST PLANTS ONLINE!!! ★</div><div class="bad-layout"><div><h3>PLANTS!!! FOR EVERYONE!</h3><p>Big selection! Amazing offers!! Make your home look GOOD today!!!</p><span class="bad-sale">SHOP NOW!!!</span></div><div class="bad-art" aria-hidden="true">HOT<br>DEAL!</div></div><div class="bad-footer"><span>NEW!!!</span><span>CLICK HERE</span><span>100% AMAZING</span></div></div>';
-const goodDemo='<div class="clean-site"><div class="clean-top"><span class="clean-brand">verde<span>.</span></span><div class="clean-nav"><span>Collection</span><span>Our story</span></div><span class="clean-bag">Bag (0)</span></div><div class="clean-layout"><div class="clean-copy"><h3>Plants for<br>everyday living.</h3><p>Indoor plants, considered objects and essentials for your home.</p><span class="clean-pill">Explore collection <span aria-hidden="true">↗</span></span></div><div class="clean-art" aria-hidden="true"><svg viewBox="0 0 280 310" fill="none"><defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#779269"/><stop offset="1" stop-color="#294837"/></linearGradient><linearGradient id="pot" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b69a7c"/><stop offset=".55" stop-color="#d8c0a2"/><stop offset="1" stop-color="#ab9074"/></linearGradient></defs><ellipse cx="151" cy="282" rx="79" ry="10" fill="#777e6b" opacity=".17"/><g stroke="#405c40" stroke-width="2.2"><path d="M145 234Q143 147 139 43M145 219Q113 124 51 99M145 207Q174 139 235 96M145 222Q99 191 50 175M145 218Q190 187 244 173"/><path d="M140 119C97 88 104 37 144 15C166 55 173 92 140 119Z" fill="url(#leaf)"/><path d="M121 166C61 153 31 128 30 70C77 77 120 114 121 166Z" fill="url(#leaf)"/><path d="M164 163C168 102 208 61 256 65C255 115 217 155 164 163Z" fill="url(#leaf)"/><path d="M126 208C68 222 28 191 20 149C70 143 111 163 126 208Z" fill="url(#leaf)"/><path d="M160 207C185 166 229 149 268 160C251 205 210 228 160 207Z" fill="url(#leaf)"/></g><path d="M101 229H190L180 279Q145 291 111 279Z" fill="url(#pot)"/><ellipse cx="145.5" cy="229" rx="45" ry="8" fill="#91795c"/><ellipse cx="145.5" cy="229" rx="37" ry="5" fill="#463d2e"/></svg><span class="art-caption">01 / Ficus collection</span></div></div><div class="clean-bottom"><span>Indoor plants &amp; objects</span><span>01 — 03</span></div></div>';
-
-// Each pair shares the same product illustration and content, with a different visual treatment.
-const demoCases=[
- {name:'Verde / Plant shop',bad:badDemo,good:goodDemo},
- ...[
- {name:'Forma / Furniture',brand:'forma.',badBrand:'FORMA FURNITURE!!!',headline:'Objects for\nmodern living.',badHeadline:'BIG FURNITURE SALE!!!',description:'Furniture and everyday objects, made to last.',nav:['Collection','Materials'],cta:'View collection',caption:'01 / Lounge chair',bg:'#f5f1eb',ink:'#302820',art:'#dfd4c4',accent:'#694b36',svg:'<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg"><ellipse cx="165" cy="267" rx="107" ry="12" fill="#84684d" opacity=".18"/><path d="M88 190L76 263M231 190L245 263M115 187L109 248M213 189L221 250" stroke="#584231" stroke-width="9" stroke-linecap="round"/><path d="M89 169L69 78Q65 49 99 45L201 39Q225 39 233 68L249 167Z" fill="#a27a58" stroke="#644d39" stroke-width="3"/><path d="M104 152L86 81Q83 65 102 62L199 55Q215 55 219 76L234 153Z" fill="#d5b799"/><path d="M84 153Q159 140 242 153L256 188Q160 218 72 188Z" fill="#c6a17d" stroke="#8d6749" stroke-width="3"/><path d="M83 153L58 131M241 153L265 127" stroke="#755338" stroke-width="12" stroke-linecap="round"/></svg>'},
- {name:'Relay / Audio',brand:'relay.',badBrand:'RELAY MEGA AUDIO!!!',headline:'Sound, without\nthe noise.',badHeadline:'LOUDER!!! BETTER!!!',description:'Wireless audio designed around the way you listen.',nav:['Products','Technology'],cta:'Discover Relay',caption:'01 / Studio wireless',bg:'#17191e',ink:'#f3f3f0',art:'#303742',accent:'#dbe7fa',svg:'<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg"><ellipse cx="160" cy="263" rx="100" ry="10" fill="#000" opacity=".3"/><path d="M72 159V118C72 12 248 12 248 118V159" fill="none" stroke="#101318" stroke-width="23"/><path d="M72 144V118C72 12 248 12 248 118V144" fill="none" stroke="#aeb9c6" stroke-width="14"/><rect x="54" y="137" width="53" height="103" rx="23" fill="#14171d" stroke="#b4c0cd" stroke-width="3"/><rect x="213" y="137" width="53" height="103" rx="23" fill="#14171d" stroke="#b4c0cd" stroke-width="3"/><rect x="84" y="145" width="31" height="87" rx="14" fill="#4a5360"/><rect x="205" y="145" width="31" height="87" rx="14" fill="#4a5360"/><path d="M65 158V215M255 158V215" stroke="#e0e5e8" stroke-width="2" opacity=".6"/></svg>'},
- {name:'Contour / Architecture',brand:'contour.',badBrand:'CONTOUR BUILDERS!!!',headline:'Spaces with\nintention.',badHeadline:'BEST BUILDINGS EVER!!!',description:'Architecture and interiors shaped by light, material and place.',nav:['Projects','Studio'],cta:'Selected projects',caption:'01 / Courtyard house',bg:'#f4f2ed',ink:'#262b30',art:'#cbd8dd',accent:'#344d56',svg:'<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg"><rect y="211" width="320" height="89" fill="#b0a898"/><path d="M26 211V107L152 51L292 96V211Z" fill="#eee5d3" stroke="#8b867b" stroke-width="2"/><path d="M152 51V211H292V96Z" fill="#bfb5a3"/><path d="M45 211V124L133 84V211Z" fill="#667d85"/><path d="M58 211V118M91 211V103" stroke="#dedcd2" stroke-width="3"/><path d="M176 211V115L271 133V211Z" fill="#485b61"/><path d="M208 121V211M241 128V211" stroke="#d7d1c5" stroke-width="3"/><path d="M0 237L320 219M0 265L320 237" stroke="#e7dfce" stroke-width="3"/><path d="M24 211V164M24 170Q4 150 9 134Q29 142 24 170M24 177Q47 152 49 169Q45 189 24 177" fill="#53664d" stroke="#53664d" stroke-width="3"/></svg>'}
- ].map(d=>{
-  const image='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.svg);
-  const bad='<div class="bad-site"><div class="bad-top"><strong>'+d.badBrand+'</strong><span>HOME | SALE | INFO</span></div><div class="bad-banner">★ LIMITED TIME!!! BEST DEALS!!! ★</div><div class="bad-layout"><div><h3>'+d.badHeadline+'</h3><p>'+d.description+' BUY TODAY!!!</p><span class="bad-sale">SHOP NOW!!!</span></div><div class="bad-art"><img alt="" src="'+image+'"></div></div><div class="bad-footer"><span>NEW!!!</span><span>100% AMAZING</span><span>CLICK HERE</span></div></div>';
-  const good='<div class="clean-site case-site" style="--case-bg:'+d.bg+';--case-ink:'+d.ink+';--case-art:'+d.art+';--case-accent:'+d.accent+'"><div class="clean-top"><span class="clean-brand">'+d.brand+'</span><div class="clean-nav"><span>'+d.nav[0]+'</span><span>'+d.nav[1]+'</span></div></div><div class="clean-layout"><div class="clean-copy"><h3>'+d.headline.replace('\n','<br>')+'</h3><p>'+d.description+'</p><span class="clean-pill">'+d.cta+' ↗</span></div><div class="clean-art"><img alt="" src="'+image+'"><span class="art-caption">'+d.caption+'</span></div></div><div class="clean-bottom"><span>'+d.name.split(' / ')[1]+'</span><span>01 — 03</span></div></div>';
-  return {name:d.name,bad,good};
- })];
-let caseIndex=0, previousImpact=null;
+// Original responsive concepts, using photographic assets rather than copied gallery screenshots.
+const photo=(id)=>'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=1000&q=82';
+const concepts=[
+ {name:'Verde / Plant shop',brand:'verde.',title:'Bring the outdoors in.',generic:'Transform your space with nature.',description:'A considered selection of indoor plants and objects for the home.',nav:'Plants · Objects · About',cta:'Explore plants',image:photo('photo-1485955900006-10f4d324d411'),style:'verde',label:'01 / The indoor collection'},
+ {name:'Forma / Furniture',brand:'FORMA',title:'Room to live.',generic:'Elevate your lifestyle today.',description:'Furniture shaped by honest materials and everyday rituals.',nav:'Collection · Journal',cta:'View collection',image:photo('photo-1503602642458-232111445657'),style:'forma',label:'Collection 01 / Seating'},
+ {name:'Relay / Audio',brand:'relay',title:'Less noise.\nMore sound.',generic:'Unlock the future of audio.',description:'Precision wireless listening, without distractions.',nav:'Products · Technology',cta:'Discover the collection',image:photo('photo-1505740420928-5e560c06d30e'),style:'relay',label:'R01 / Wireless'},
+ {name:'Contour / Architecture',brand:'CONTOUR',title:'Space,\nconsidered.',generic:'Building your dreams, together.',description:'Architecture and interiors shaped by light, material and place.',nav:'Work · Studio · Contact',cta:'Selected work',image:photo('photo-1600607687939-ce8a6c25118c'),style:'contour',label:'01 / Residential'},
+ {name:'Fieldnote / Travel',brand:'fieldnote',title:'Somewhere\nslower.',generic:'Discover your next adventure.',description:'A collection of remarkable places, for the curious traveller.',nav:'Places · Guides',cta:'Explore destinations',image:photo('photo-1470770841072-f978cf4d019e'),style:'fieldnote',label:'01 / The mountain edit'}
+];
+function photoTag(d){return '<img crossorigin="anonymous" decoding="async" alt="" src="'+d.image+'">';}
+const demoCases=concepts.map(d=>({
+ name:d.name,
+ bad:'<div class="ai-slop"><div class="slop-nav"><strong>✦ '+d.brand+'</strong><span>Features &nbsp; About &nbsp; Contact</span><span class="slop-small">Get started</span></div><div class="slop-hero"><span class="slop-badge">✦ Introducing the next generation</span><h3>'+d.generic+'</h3><p>'+d.description+' Experience the power of innovation and unlock endless possibilities.</p><div class="slop-actions"><span>Get started →</span><span>Learn more</span></div></div><div class="slop-lower"><div>'+photoTag(d)+'</div><div><b>✦ Seamless experience</b><p>Everything you need, all in one place.</p></div><div><b>⚡ Designed for you</b><p>Discover a better way forward.</p></div></div></div>',
+ good:'<div class="photo-site '+d.style+'"><div class="photo-nav"><strong>'+d.brand+'</strong><span>'+d.nav+'</span></div><div class="photo-hero"><div class="photo-copy"><h3>'+d.title.replace('\n','<br>')+'</h3><p>'+d.description+'</p><span class="photo-cta">'+d.cta+' ↗</span></div><div class="photo-image">'+photoTag(d)+'<span>'+d.label+'</span></div></div></div>'
+}));
+let caseIndex=Math.floor(Math.random()*demoCases.length),previousImpact=null;
 function deviceImpact(w,h){
  const hole=Math.max(9,Math.min(24,Math.min(w,h)*.027));
  // Include the maximum jagged radius, rim stroke, impact jolt and rounded-corner clearance.
@@ -392,6 +448,8 @@ function prepareDemo(delay=100){
     const w=demoScreen.clientWidth,h=demoScreen.clientHeight;
     if(w<2||h<2)return;
     try{
+      await Promise.all([...demoContent.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})));
+      if(token!==demoGeneration)return;
       const image=await html2canvas(demoContent,{width:w,height:h,scale:Math.min(devicePixelRatio||1,1.5,1000/w,1000/h),backgroundColor:'#fff',logging:false,useCORS:true});
       if(token===demoGeneration&&!demoBusy&&!demoClean&&w===demoScreen.clientWidth&&h===demoScreen.clientHeight)demoTexture={image,w,h};
     }catch(err){console.warn('Device texture unavailable',err);}
@@ -399,12 +457,12 @@ function prepareDemo(delay=100){
 }
 function resetDemo(){
   ++demoGeneration;clearTimeout(demoTimer);demoStop();demoBusy=false;demoClean=false;demoContent.innerHTML=demoCases[caseIndex].bad;
-  demoReset.disabled=true;demoInsert.disabled=false;demoStatus.textContent=demoCases[caseIndex].name+' · Before';prepareDemo();
+  demoReset.disabled=false;demoInsert.disabled=false;demoStatus.textContent=demoCases[caseIndex].name+' · Before';prepareDemo();
 }
 const demoInsert=document.querySelector('#demo-insert');
 demoInsert.addEventListener('click',async event=>{
   if(demoBusy||demoClean)return;
-  demoInsert.disabled=true;demoBusy=true;++demoGeneration;clearTimeout(demoTimer);
+  demoInsert.disabled=true;demoReset.disabled=true;demoBusy=true;++demoGeneration;clearTimeout(demoTimer);
   const w=demoScreen.clientWidth,h=demoScreen.clientHeight;
   const [x,y]=deviceImpact(w,h);
   let cached=demoTexture&&demoTexture.w===w&&demoTexture.h===h?demoTexture.image:null;
@@ -425,5 +483,5 @@ demoReset.addEventListener('click',()=>{caseIndex=(caseIndex+1)%demoCases.length
 resetDemo();
 addEventListener('load',()=>prepareDemo());
 if(document.fonts)document.fonts.ready.then(()=>prepareDemo());
-if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(demoBusy){++demoGeneration;demoStop();demoBusy=false;if(demoClean)demoReset.disabled=false;else {demoInsert.disabled=false;prepareDemo();}}else prepareDemo();}).observe(demoScreen);
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(demoBusy){++demoGeneration;demoStop();demoBusy=false;if(demoClean)demoReset.disabled=false;else {demoInsert.disabled=false;demoReset.disabled=false;prepareDemo();}}else prepareDemo();}).observe(demoScreen);
 </script></body></html>
