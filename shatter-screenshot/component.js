@@ -72,6 +72,29 @@ function drawSnapshot(d,im,w,h,good){
  }
  return c;
 }
+// Discover complete pairs from numbered folders; no manifest or code edits.
+const screenshotRoot=new URL('./screenshots/',import.meta.url);
+export async function discoverScreenshots(){
+ const formats=['webp','png','jpg','jpeg'];
+ async function find(folder,stem){
+   for(const ext of formats){
+     const url=new URL(folder+'/'+stem+'.'+ext,screenshotRoot).href;
+     if(await loadImage(url))return url;
+   }
+   return null;
+ }
+ const entries=await Promise.all(Array.from({length:5},async(_,i)=>{
+   const folder=String(i+1).padStart(2,'0');
+   const before=await find(folder,'before-desktop');
+   if(!before)return null;
+   const after=await find(folder,'after-desktop');
+   if(!after)return null;
+   const [mb,ma]=await Promise.all([find(folder,'before-mobile'),find(folder,'after-mobile')]);
+   return {desktop:{before,after},mobile:mb&&ma?{before:mb,after:ma}:undefined};
+ }));
+ return entries.filter(Boolean);
+}
+
 export function mountScreenshotShatter(root,{screenshots=null}={}){
  root.classList.add('device-demo');root.innerHTML='<div class="demo-stage"><div class="device-shell"><div class="device-lid"><div class="device-camera" aria-hidden="true"></div><div class="device-screen"><div class="screen-content"></div></div></div><div class="device-base"></div></div><div class="demo-controls"><button class="disc-trigger" type="button" disabled>Insert the Silver Disc</button><button class="demo-reset" type="button" aria-label="Next demo">→</button><span class="demo-sr-only" aria-live="polite"></span></div></div>';
  const screen=root.querySelector('.device-screen'),content=root.querySelector('.screen-content'),insert=root.querySelector('.disc-trigger'),next=root.querySelector('.demo-reset'),status=root.querySelector('.demo-sr-only');
