@@ -95,11 +95,12 @@ export async function discoverScreenshots(){
  return entries.filter(Boolean);
 }
 
-export function mountScreenshotShatter(root,{screenshots=null}={}){
+export function mountScreenshotShatter(root,{screenshots=null,fitMode='cover',diagnostics=false}={}){
+ const fit=fitMode==='contain'?'contain':'cover';
  root.classList.add('device-demo');root.innerHTML='<div class="demo-stage"><div class="device-shell"><div class="device-lid"><div class="device-camera" aria-hidden="true"></div><div class="device-screen"><div class="screen-content"></div></div></div><div class="device-base"></div></div><div class="demo-controls"><button class="disc-trigger" type="button" disabled>Insert the Silver Disc</button><button class="demo-reset" type="button" aria-label="Next demo">→</button><span class="demo-sr-only" aria-live="polite"></span></div></div>';
  const screen=root.querySelector('.device-screen'),content=root.querySelector('.screen-content'),insert=root.querySelector('.disc-trigger'),next=root.querySelector('.demo-reset'),status=root.querySelector('.demo-sr-only');
  const list=screenshots?.length?screenshots:cases;let index=Math.floor(Math.random()*list.length),token=0,busy=false,clean=false,ready=false,stop=()=>{},before,after,beforeDisplay,afterDisplay,oldImpact;
- function show(c){c.style.cssText='display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;image-rendering:auto;';content.replaceChildren(c);}
+ function show(c){c.style.cssText='display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:'+fit+';object-position:center top;background:#fff;image-rendering:auto;';content.replaceChildren(c);}
  async function prepare(){
   const id=++token;stop();busy=false;ready=false;insert.disabled=true;next.disabled=false;
   const w=screen.clientWidth,h=screen.clientHeight;if(w<2||h<2)return;
@@ -109,8 +110,9 @@ export function mountScreenshotShatter(root,{screenshots=null}={}){
    const [a,b]=await Promise.all([loadImage(urls.before),loadImage(urls.after)]);
    if(id!==token)return;
    if(!a||!b){status.textContent='Screenshot failed to load';return;}
-   const fit=im=>{const quality=Math.max(2,devicePixelRatio||1,Math.min(im.naturalWidth/w,im.naturalHeight/h));const c=bitmap(w,h,quality),g=c.getContext('2d'),s=Math.min(c.width/im.naturalWidth,c.height/im.naturalHeight);g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,(c.width-im.naturalWidth*s)/2,(c.height-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);return c;};
-   before=fit(a);after=fit(b);
+   const raster=im=>{const quality=Math.max(2,devicePixelRatio||1,Math.min(im.naturalWidth/w,im.naturalHeight/h));const c=bitmap(w,h,quality),g=c.getContext('2d'),s=(fit==='cover'?Math.max:Math.min)(w/im.naturalWidth,h/im.naturalHeight);g.scale(c.width/w,c.height/h);g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,(w-im.naturalWidth*s)/2,0,im.naturalWidth*s,im.naturalHeight*s);return c;};
+   before=raster(a);after=raster(b);
+   if(diagnostics){let panel=root.querySelector('.image-diagnostics');if(!panel){panel=document.createElement('div');panel.className='image-diagnostics';panel.style.cssText='font:13px/1.5 monospace;white-space:pre-wrap;margin:12px 0;overflow-wrap:anywhere';root.append(panel);}panel.replaceChildren();const info=document.createElement('div');info.textContent='Screen: '+w+' × '+h+' CSS px | DPR: '+devicePixelRatio+' | fit: '+fit+'\\nBefore: '+a.naturalWidth+' × '+a.naturalHeight+' px | After: '+b.naturalWidth+' × '+b.naturalHeight+' px';panel.append(info);for(const [label,img] of [['Open original before',a],['Open original after',b]]){const link=document.createElement('a');link.href=img.src;link.target='_blank';link.rel='noopener';link.textContent=label;link.style.cssText='display:inline-block;margin-right:16px';panel.append(link);}}
    // Display original decoded images directly; reserve the canvases for the animation.
    beforeDisplay=a.cloneNode();afterDisplay=b.cloneNode();beforeDisplay.alt='Original website design';afterDisplay.alt='Redesigned website';
   }else{
