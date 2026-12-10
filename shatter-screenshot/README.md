@@ -1,0 +1,3 @@
+# Screenshot shatter
+
+No live webpage or html2canvas capture. Both before and after screens are pre-rendered bitmaps; the exact displayed before canvas is passed to the shared glass renderer. Built-in examples are original canvas-rendered screenshot-style compositions with photos, not native browser screenshots. Actual PNG/WebP/JPEG screenshots can be supplied via `mountScreenshotShatter(host, {screenshots: [{desktop:{before:"/before.webp",after:"/after.webp"},mobile:{before:"/mobile-before.webp",after:"/mobile-after.webp"}}]})`. Images are fit without stretching; same-origin or CORS-enabled URLs required. No change to the existing live-HTML demo. The Canvas 2D perspective renderer is still approximate. Preview: index.html on GitHub Pages.
