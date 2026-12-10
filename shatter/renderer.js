@@ -1,10 +1,11 @@
-export function renderShatter({x,y,w,h,cached,host,onComplete=()=>{}}){
+export function renderShatter({x,y,w,h,cached,host,quality=null,onComplete=()=>{}}){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||w<2||h<2){onComplete();return;}
   const canvas=document.createElement('canvas');canvas.className='shatter-overlay';canvas.setAttribute('aria-hidden','true');
   if(host!==document.body)Object.assign(canvas.style,{position:'absolute',zIndex:'5',borderRadius:'inherit'});
-  const scale=Math.min(devicePixelRatio||1,1.5,1600/w,1200/h);
+  const scale=quality===null?Math.min(devicePixelRatio||1,1.5,1600/w,1200/h):Math.min(quality,3000/w,3000/h,Math.sqrt(4500000/(w*h)));
   canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
   const ctx=canvas.getContext('2d');if(!ctx){onComplete();return;}
+  if(quality!==null){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';}
   x=Math.max(1,Math.min(w-1,x));y=Math.max(1,Math.min(h-1,y));
   const count=(w<700?9:13)+Math.floor(Math.random()*6), offset=Math.random()*Math.PI*2;
   const angles=Array.from({length:count},(_,i)=>((offset+(i+Math.random()*.92)*Math.PI*2/count)%(Math.PI*2)));
@@ -60,7 +61,7 @@ export function renderShatter({x,y,w,h,cached,host,onComplete=()=>{}}){
   addEventListener('resize',cleanup,{once:true});host.append(canvas);
   function draw(now){
     const t=Math.max(0,(now-started)/1000);
-    ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.clearRect(0,0,w,h);
     const jolt=6*Math.exp(-t*27);ctx.translate(Math.sin(t*125)*jolt,Math.cos(t*103)*jolt*.55);
     if(t<HOLD){
       if(cached)ctx.drawImage(cached,0,0,w,h);
