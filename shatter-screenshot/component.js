@@ -12,7 +12,7 @@ function loadImage(url){
  if(!images.has(url))images.set(url,new Promise(resolve=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=url;}));
  return images.get(url);
 }
-function bitmap(w,h){const c=document.createElement('canvas');const dpr=Math.min(devicePixelRatio||1,2,1600/w,1400/h);c.width=Math.max(1,Math.round(w*dpr));c.height=Math.max(1,Math.round(h*dpr));return c;}
+function bitmap(w,h,quality=Math.max(2,devicePixelRatio||1)){const c=document.createElement('canvas');const dpr=Math.min(quality,4,3200/w,3200/h,Math.sqrt(6000000/(w*h)));c.width=Math.max(1,Math.round(w*dpr));c.height=Math.max(1,Math.round(h*dpr));const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';return c;}
 function drawSnapshot(d,im,w,h,good){
  const c=bitmap(w,h),g=c.getContext('2d');g.scale(c.width/w,c.height/h);
  const mobile=w/h<.85, p=w*.055, unit=mobile?w/310:w/730;
@@ -98,8 +98,8 @@ export async function discoverScreenshots(){
 export function mountScreenshotShatter(root,{screenshots=null}={}){
  root.classList.add('device-demo');root.innerHTML='<div class="demo-stage"><div class="device-shell"><div class="device-lid"><div class="device-camera" aria-hidden="true"></div><div class="device-screen"><div class="screen-content"></div></div></div><div class="device-base"></div></div><div class="demo-controls"><button class="disc-trigger" type="button" disabled>Insert the Silver Disc</button><button class="demo-reset" type="button" aria-label="Next demo">→</button><span class="demo-sr-only" aria-live="polite"></span></div></div>';
  const screen=root.querySelector('.device-screen'),content=root.querySelector('.screen-content'),insert=root.querySelector('.disc-trigger'),next=root.querySelector('.demo-reset'),status=root.querySelector('.demo-sr-only');
- const list=screenshots?.length?screenshots:cases;let index=Math.floor(Math.random()*list.length),token=0,busy=false,clean=false,ready=false,stop=()=>{},before,after,oldImpact;
- function show(c){c.style.cssText='display:block;width:100%;height:100%;';content.replaceChildren(c);}
+ const list=screenshots?.length?screenshots:cases;let index=Math.floor(Math.random()*list.length),token=0,busy=false,clean=false,ready=false,stop=()=>{},before,after,beforeDisplay,afterDisplay,oldImpact;
+ function show(c){c.style.cssText='display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;image-rendering:auto;';content.replaceChildren(c);}
  async function prepare(){
   const id=++token;stop();busy=false;ready=false;insert.disabled=true;next.disabled=false;
   const w=screen.clientWidth,h=screen.clientHeight;if(w<2||h<2)return;
@@ -109,16 +109,18 @@ export function mountScreenshotShatter(root,{screenshots=null}={}){
    const [a,b]=await Promise.all([loadImage(urls.before),loadImage(urls.after)]);
    if(id!==token)return;
    if(!a||!b){status.textContent='Screenshot failed to load';return;}
-   const fit=im=>{const c=bitmap(w,h),g=c.getContext('2d'),s=Math.min(c.width/im.width,c.height/im.height);g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,(c.width-im.width*s)/2,(c.height-im.height*s)/2,im.width*s,im.height*s);return c;};
+   const fit=im=>{const quality=Math.max(2,devicePixelRatio||1,Math.min(im.naturalWidth/w,im.naturalHeight/h));const c=bitmap(w,h,quality),g=c.getContext('2d'),s=Math.min(c.width/im.naturalWidth,c.height/im.naturalHeight);g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,(c.width-im.naturalWidth*s)/2,(c.height-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);return c;};
    before=fit(a);after=fit(b);
+   // Display original decoded images directly; reserve the canvases for the animation.
+   beforeDisplay=a.cloneNode();afterDisplay=b.cloneNode();beforeDisplay.alt='Original website design';afterDisplay.alt='Redesigned website';
   }else{
    const im=await loadImage(d.photo);if(id!==token)return;
-   before=drawSnapshot(d,im,w,h,false);after=drawSnapshot(d,im,w,h,true);
+   before=drawSnapshot(d,im,w,h,false);after=drawSnapshot(d,im,w,h,true);beforeDisplay=before;afterDisplay=after;
   }
-  ready=true;show(clean?after:before);insert.disabled=clean;status.textContent=clean?'Redesigned website revealed':'Original design ready';
+  ready=true;show(clean?afterDisplay:beforeDisplay);insert.disabled=clean;status.textContent=clean?'Redesigned website revealed':'Original design ready';
  }
  function impact(w,h){const r=Math.max(9,Math.min(24,Math.min(w,h)*.027)),m=Math.min(Math.min(w,h)*.45,Math.max(36,r*1.3+12,Math.min(w,h)*.12));let x,y;for(let i=0;i<24;i++){x=m+Math.random()*(w-2*m);y=m+Math.random()*(h-2*m);if(!oldImpact||Math.hypot(x/w-oldImpact[0],y/h-oldImpact[1])>.23)break;}oldImpact=[x/w,y/h];return [x,y];}
- function crack(){if(!ready||busy||clean)return;busy=true;clean=true;insert.disabled=true;next.disabled=true;const w=screen.clientWidth,h=screen.clientHeight,[x,y]=impact(w,h);show(after);const finish=()=>{busy=false;next.disabled=false;status.textContent='Redesigned website revealed';};try{stop=renderShatter({x,y,w,h,cached:before,host:screen,onComplete:finish})||(()=>{});}catch(e){console.warn(e);finish();}}
+ function crack(){if(!ready||busy||clean)return;busy=true;clean=true;insert.disabled=true;next.disabled=true;const w=screen.clientWidth,h=screen.clientHeight,[x,y]=impact(w,h);show(afterDisplay);const finish=()=>{busy=false;next.disabled=false;status.textContent='Redesigned website revealed';};try{stop=renderShatter({x,y,w,h,cached:before,host:screen,quality:Math.max(2,Math.min(3,devicePixelRatio||1)),onComplete:finish})||(()=>{});}catch(e){console.warn(e);finish();}}
  insert.addEventListener('click',crack);next.addEventListener('click',()=>{if(busy)return;index=(index+1)%list.length;clean=false;prepare();});
  const observer=new ResizeObserver(()=>prepare());observer.observe(screen);prepare();document.fonts?.ready.then(()=>{if(!busy)prepare();});
  return {destroy(){++token;observer.disconnect();stop();root.replaceChildren();}};
